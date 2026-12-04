@@ -39,6 +39,8 @@ Del mismo repositorio y de los mismos CSV salen dos sitios (ver `datos/sitios.cs
 
 ## Cómo actualizar el catálogo (nota corta)
 1. **Libros de Amazon:** se agrega o cambia una fila en `datos/catalogo.csv` (título, idioma, ASIN, portada en `portadas/`, descripción).
+   Si el libro tiene **tapa dura**, su ASIN va en la columna `ASIN tapa dura` de la misma fila: la ficha añade el botón
+   «También en tapa dura» (en la tienda del país elegido si la tiene; si no, en Amazon.com).
 2. **Productos de Hotmart:** se edita `datos/hotmart.csv`. Mientras **Enlace Hotmart** esté vacío, el producto sale como «Próximamente»; al pegar el enlace aparece el botón «Ver en Hotmart». **Mostrar hasta** (AAAA-MM-DD) lo oculta solo después de esa fecha (el bono de Navidad: 2027-01-06).
 3. **Textos del sitio (6 idiomas):** `datos/textos.csv`.
 4. Se construye el sitio completo con `python3 herramientas/construir.py --sitio completo --salida <carpeta>` (o lo prepara Claude) y se comprime el **contenido** de esa carpeta en un zip.

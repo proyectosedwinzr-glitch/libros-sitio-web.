@@ -58,6 +58,8 @@ TIENDAS = {'US': 'amazon.com', 'GB': 'amazon.co.uk', 'DE': 'amazon.de', 'FR': 'a
            'IE': 'amazon.ie', 'JP': 'amazon.co.jp', 'CA': 'amazon.ca', 'AU': 'amazon.com.au',
            'MX': 'amazon.com.mx', 'BR': 'amazon.com.br', 'IN': 'amazon.in'}
 TAPA_BLANDA = ['US', 'GB', 'DE', 'FR', 'ES', 'IT', 'NL', 'PL', 'SE', 'BE', 'IE', 'JP', 'CA', 'AU']
+# Tiendas con tapa dura de KDP (Japón no la tiene; las demás de Europa, sin confirmar). Igual que TAPA_DURA en app.js.
+TAPA_DURA = ['US', 'GB', 'DE', 'FR', 'ES', 'IT', 'CA', 'AU']
 
 e = lambda s: html.escape(str(s or ''), quote=True)
 
@@ -211,12 +213,18 @@ def html_tarjeta(D, b, lang, pre):
     m = b['enlaces']
     tienda = TIENDA_INICIAL.get(lang, 'US')
     principal = tienda if tienda in m else ('US' if 'US' in m else next(iter(m), None))
-    compra = '<span class="prox">' + e(D.t('proximamente', lang)) + '</span>'
+    td = ''
+    a = re.search(r'([A-Z0-9]{10})(?![A-Z0-9])', str(b.get('asin_tapa_dura', '')), re.I)
+    if a:   # tapa dura: en la tienda inicial de la página, si la tiene; si no, en Amazon.com
+        c = tienda if tienda in TAPA_DURA else 'US'
+        td = (f'<a class="btn td" href="https://www.{TIENDAS[c]}/dp/{a.group(1).upper()}" target="_blank" rel="noopener"'
+              f' title="Amazon{TIENDAS[c][6:]}">{e(D.t("tapa_dura", lang))}</a>')
+    compra = '<span class="prox">' + e(D.t('proximamente', lang)) + '</span>' + td
     if principal:
         otras = ''.join(f'<a href="{e(m[c])}" target="_blank" rel="noopener">{"UK" if c == "GB" else c}</a>'
                         for c in TAPA_BLANDA + [c for c in TIENDAS if c not in TAPA_BLANDA] if c in m and c != principal)
         compra = (f'<a class="btn amz" href="{e(m[principal])}" target="_blank" rel="noopener">'
-                  f'{e(D.t("comprar", lang, tienda="Amazon" + TIENDAS[principal][6:]))}</a>'
+                  f'{e(D.t("comprar", lang, tienda="Amazon" + TIENDAS[principal][6:]))}</a>' + td
                   + (f'<details><summary>{e(D.t("otras_tiendas", lang))}</summary><div class="chips">{otras}</div></details>' if otras else ''))
     otras_ed = [x for x in D.libros if x['grupo'] == b['grupo'] and x['idioma'] != b['idioma'] and x['idioma'] in D.paginas]
     tambien = ''
