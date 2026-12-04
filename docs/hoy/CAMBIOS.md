@@ -460,6 +460,20 @@ El autor mandó las cubiertas de KDP (PDF) y las capturas de su estantería de K
   - sitio completo: las mismas dos de antes (botón naranja de Hotmart `.a-hot` y botón verde de WhatsApp `.wa` en
     `/colombia`), sin cambios.
 
+### Publicado en el sitio Amazon (4 de diciembre)
+
+- PR 16 unido a `main` (`647b4f2`), con el visto bueno del autor. Unos 30 segundos después, `version.txt` decía
+  `sitio: amazon · construido: 2026-12-04 04:32 · commit: 647b4f2`.
+- Los 22 archivos que se sirven son idénticos, byte a byte, a los de una construcción local limpia del mismo contenido
+  (sin contar `version.txt`; `_redirects` no se sirve). Al comparar, las páginas se piden con barra (`/es/`):
+  `/es/index.html` da un 308 a `/es/`.
+- En Chromium, sobre la red (`/es/` a 390 px):
+  - con el país ES, US, GB y CO, el botón de tapa dura lleva a amazon.es, .com, .co.uk y .com; mide 47 px;
+  - las portadas nuevas cargan;
+  - sin errores de JavaScript, sin peticiones a otros dominios y sin desborde;
+  - defecto plantado (España fuera de `TAPA_DURA`): detectado.
+- `/qr` → 302 → `/`, como antes.
+
 ### Lo que no cubre (y lo que falta)
 
 - **`/hoy/`:** este contenedor no tiene `privado/hoy/hoy_2026-12.json`, así que no se ha construido ni probado con las
@@ -473,7 +487,10 @@ El autor mandó las cubiertas de KDP (PDF) y las capturas de su estantería de K
 - **Amazon:**
   - no se ha podido abrir desde aquí; las páginas de los tres ASIN se comprueban al publicar;
   - en la captura de KDP, el subtítulo de Navidad se parte en «para a / dultos»: conviene mirar si en Amazon sale
-    «a dultos».
+    «a dultos». Según la ayuda de KDP, el subtítulo de una tapa blanda se puede cambiar en las 72 horas siguientes a su
+    publicación; después, hace falta una edición nueva (o preguntar a la ayuda de KDP);
+  - las dos tapas de «Planear y recordar» son dos registros de KDP. Amazon une sus páginas solo si el título y el autor
+    coinciden exactamente (puede tardar hasta una semana); vincularlas en la biblioteca de KDP solo las agrupa allí.
 - **La portada de «Planear y recordar» dice «Ejercita tu mente»:** es la cubierta del libro y no se toca; los textos
   del sitio no lo repiten (regla 3).
 - La fila de portadas se ha medido en Chromium; Safari no se ha probado.
