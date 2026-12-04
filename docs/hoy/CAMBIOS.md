@@ -474,23 +474,65 @@ El autor mandó las cubiertas de KDP (PDF) y las capturas de su estantería de K
   - defecto plantado (España fuera de `TAPA_DURA`): detectado.
 - `/qr` → 302 → `/`, como antes.
 
+### Lo que respondió el autor (4 de diciembre) y lo que cambió
+
+- **«No vamos a modificar nada referente a pedidos Colombia»:**
+  - la pestaña Colombia (en `/colombia` y `/contraentrega`) enseñaba todos los libros del catálogo, así que con los nuevos
+    habría cambiado;
+  - ahora enseña solo los de la app de pedidos (`apps-script/libros-colombia.csv`): los mismos 8 de antes;
+  - `construir.py` escribe sus ID en `LIBROS_COLOMBIA` y falla si alguno no es un libro visible del catálogo;
+  - el sitio Amazon no lleva nada de esto (el código va entre marcas `@colombia`).
+- **El subtítulo de Navidad no tiene errores:** lo confirma el autor.
+- **La tapa dura, en un sitio aparte:**
+  - sección «En Amazon · tapa dura», con una ficha propia de «Planear y recordar»;
+  - la portada es la misma: la cubierta delantera del PDF de tapa dura tiene el mismo diseño;
+  - se compra en la tienda del país elegido si está en `TAPA_DURA`; si no, en Amazon.com;
+  - la ficha no dice «Aún no está en…», porque las tiendas de Europa sin confirmar podrían tenerla;
+  - arriba, botones de acceso a las secciones: «📦 Amazon · tapa blanda», «📕 Amazon · tapa dura» y, en el sitio completo,
+    el de Hotmart. Antes solo salían en el completo; ahora salen en cualquier página con más de una sección;
+  - la ficha de tapa blanda conserva su botón «También en tapa dura».
+- **Hotmart, en el sitio completo** («estos libros deben estar … para Hotmart y Amazon también»):
+  - «Navidad con historia», con su portada;
+  - «Planificador» pasa a «Planear y recordar» (el título del plan, etapa 1b), con autor y portada;
+  - siguen en «Próximamente»: no hay enlaces de Hotmart.
+
+#### Comprobado
+
+- Diferencia del HTML (antes = la construcción de `main`):
+  - sitio Amazon: solo `/` y `/es/` (botones de acceso y sección de tapa dura);
+  - sitio completo:
+    - `/`, `/es/` e `/internacional`: lo mismo;
+    - todas las páginas con Hotmart: las dos fichas de Hotmart;
+    - `/colombia` y `/contraentrega`: además, la línea `LIBROS_COLOMBIA`;
+    - `_redirects`, igual.
+- `comprobar_sitios.py --prueba`: 11/11. La primera vez saltó con razón: el comentario nuevo de `estilos.css`, fuera de
+  las marcas, decía «Hotmart». Se cambió el comentario.
+- En Chromium (prueba de un solo uso, fuera del repositorio), con 3 defectos plantados y los 3 detectados (pestaña
+  Colombia sin filtro, sección de tapa dura quitada, España fuera de `TAPA_DURA`):
+  - sitio Amazon, `/es/`:
+    - con el país ES, US, GB, JP y CO, la ficha de tapa dura compra en amazon.es, .com, .co.uk, .com y .com, sin nota;
+    - el botón de acceso deja la sección arriba sin cambiar de página;
+    - `/en/`, sin botones ni sección (como antes);
+  - sitio completo:
+    - `/`, `/es/` e `/internacional`, con la sección y sus botones;
+    - Hotmart, con las tres portadas;
+    - `/colombia` y `/contraentrega#colombia`: los mismos 8 libros de la app de pedidos.
+- `capturas.js` (390, 820 y 1280 px):
+  - sitio Amazon: sin infracciones de axe y sin terceros;
+  - sitio completo: las dos de antes (`.a-hot` y `.wa`).
+
 ### Lo que no cubre (y lo que falta)
 
 - **`/hoy/`:** este contenedor no tiene `privado/hoy/hoy_2026-12.json`, así que no se ha construido ni probado con las
   historias. El sitio completo no puede volver a subirse sin ese archivo: se quedaría sin `/hoy/`.
 - **El 4 de diciembre, `ediciones-edwin-zar.pages.dev` seguía siendo el sitio antiguo** (sin `version.txt` y sin `/hoy/`):
   el zip del 27 de noviembre no se llegó a subir.
-- **Pedidos de Colombia:** la pestaña Colombia enseña todos los libros del catálogo. Para que los nuevos se puedan
-  pedir, la app de pedidos necesita sus filas (ASIN y precio en pesos) en `apps-script/libros-colombia.csv`, o en la
-  pestaña `Libros` de la hoja de pedidos. Falta el precio: lo pone el autor. Mientras no estén, el botón abre el
-  formulario sin ese libro.
 - **Amazon:**
   - no se ha podido abrir desde aquí; las páginas de los tres ASIN se comprueban al publicar;
-  - en la captura de KDP, el subtítulo de Navidad se parte en «para a / dultos»: conviene mirar si en Amazon sale
-    «a dultos». Según la ayuda de KDP, el subtítulo de una tapa blanda se puede cambiar en las 72 horas siguientes a su
-    publicación; después, hace falta una edición nueva (o preguntar a la ayuda de KDP);
   - las dos tapas de «Planear y recordar» son dos registros de KDP. Amazon une sus páginas solo si el título y el autor
     coinciden exactamente (puede tardar hasta una semana); vincularlas en la biblioteca de KDP solo las agrupa allí.
 - **La portada de «Planear y recordar» dice «Ejercita tu mente»:** es la cubierta del libro y no se toca; los textos
   del sitio no lo repiten (regla 3).
+- **Hotmart:** las tres ediciones digitales siguen en «Próximamente» hasta que el autor dé sus enlaces.
+- **Los cambios del sitio completo** (Hotmart, sección de tapa dura, pestaña Colombia) llegan con su próximo zip.
 - La fila de portadas se ha medido en Chromium; Safari no se ha probado.

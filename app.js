@@ -30,7 +30,7 @@
     // @fin-colombia
   };
 
-  DEF.comprar_desde = 'Compro desde:'; DEF.libros_en = 'Libros en {idioma}'; DEF.destacado = ''; DEF.sec_amazon = 'En Amazon · tapa blanda'; /*@hotmart*/DEF.sec_hotmart = 'En Hotmart · edición digital para tablet'; DEF.hotmart_nota = ''; DEF.hotmart_comprar = 'Ver en Hotmart'; DEF.hotmart_proximamente = 'Próximamente'; DEF.hotmart_hasta = 'Disponible hasta el {fecha}'; /*@fin-hotmart*/DEF.acceso_amazon = '📦 Amazon · tapa blanda'; /*@hotmart*/DEF.acceso_hotmart = '📱 Hotmart · edición digital'; /*@fin-hotmart*/DEF.pais_co_amazon = 'Para Colombia, los botones te llevan a Amazon.com, que envía a Colombia.'; /*@colombia*/DEF.pais_co_pedido = '¿Prefieres pedir con nosotros y pagar en pesos? Ve a la pestaña Colombia.'; /*@fin-colombia*/DEF.pais_nota = '¿Tu país no está en la lista? Elige «{pais}» para comprar en Amazon.com, que envía a muchos países.'; DEF.pais_info = 'Los botones de cada libro te llevan directamente a la página de compra en la tienda Amazon que elijas.'; DEF.libros_idioma = 'Idioma de los libros:'; DEF.tapa_dura = 'También en tapa dura'; DEF.idioma_pagina = 'Idioma de la página';
+  DEF.comprar_desde = 'Compro desde:'; DEF.libros_en = 'Libros en {idioma}'; DEF.destacado = ''; DEF.sec_amazon = 'En Amazon · tapa blanda'; /*@hotmart*/DEF.sec_hotmart = 'En Hotmart · edición digital para tablet'; DEF.hotmart_nota = ''; DEF.hotmart_comprar = 'Ver en Hotmart'; DEF.hotmart_proximamente = 'Próximamente'; DEF.hotmart_hasta = 'Disponible hasta el {fecha}'; /*@fin-hotmart*/DEF.acceso_amazon = '📦 Amazon · tapa blanda'; /*@hotmart*/DEF.acceso_hotmart = '📱 Hotmart · edición digital'; /*@fin-hotmart*/DEF.pais_co_amazon = 'Para Colombia, los botones te llevan a Amazon.com, que envía a Colombia.'; /*@colombia*/DEF.pais_co_pedido = '¿Prefieres pedir con nosotros y pagar en pesos? Ve a la pestaña Colombia.'; /*@fin-colombia*/DEF.pais_nota = '¿Tu país no está en la lista? Elige «{pais}» para comprar en Amazon.com, que envía a muchos países.'; DEF.pais_info = 'Los botones de cada libro te llevan directamente a la página de compra en la tienda Amazon que elijas.'; DEF.libros_idioma = 'Idioma de los libros:'; DEF.tapa_dura = 'También en tapa dura'; DEF.sec_tapa_dura = 'En Amazon · tapa dura'; DEF.acceso_tapa_dura = '📕 Amazon · tapa dura'; DEF.idioma_pagina = 'Idioma de la página';
 
   // Tiendas de Amazon por país (código ISO). Las 14 primeras son las de libros de tapa blanda en KDP.
   const TIENDAS = {
@@ -223,6 +223,15 @@
     return m;
   }
 
+  // Ficha de la sección «tapa dura» (columna "ASIN tapa dura"): el mismo libro, con las tiendas de TAPA_DURA.
+  function edTapaDura(ed) {
+    const am = String(ed.asin_tapa_dura || '').match(/([A-Z0-9]{10})(?![A-Z0-9])/i);
+    if (!am) return null;
+    const asin = am[1].toUpperCase(), m = {};
+    TAPA_DURA.forEach(c => { m[c] = 'https://www.' + TIENDAS[c] + '/dp/' + asin; });
+    return { ...ed, asin, asin_tapa_dura: '', enlaces: m, tapaDura: true };
+  }
+
   // Tapa dura (columna "ASIN tapa dura"): en la tienda del país elegido, si la tiene; si no, en Amazon.com.
   function tapaDura(ed) {
     const am = String(ed.asin_tapa_dura || '').match(/([A-Z0-9]{10})(?![A-Z0-9])/i);
@@ -284,24 +293,24 @@
   }
 
   function tarjeta({ ed, eds, traducido }, L) {
-    const e = enlaces(ed);
+    const e = enlaces(ed), dura = !!ed.tapaDura;   // dura: ficha de la sección «tapa dura»
     const etq = [];
     if (ed.etiqueta) etq.push(`<span class="etq nuevo">${esc(ed.etiqueta)}</span>`);
     if (!traducido) etq.push(`<span class="etq">${esc(t('edicion_en', { idioma: nombreIdioma(ed.idioma, UI) }))}</span>`);
     const larga = (ed.descripcion || '').length > 260;
     let compra;
     if (e.principal) {
-      compra = (e.enSuPais ? '' : `<p class="nota">${esc(t('no_en_tienda', { tienda: nombreTienda(TIENDAS[tiendaDe(PAIS)]) }))}</p>`) +
+      compra = (e.enSuPais || dura ? '' : `<p class="nota">${esc(t('no_en_tienda', { tienda: nombreTienda(TIENDAS[tiendaDe(PAIS)]) }))}</p>`) +
         `<a class="btn amz" href="${esc(urlSegura(e.url))}" target="_blank" rel="noopener">${esc(t('comprar', { tienda: nombreTienda(TIENDAS[e.principal]) }))}</a>` + tapaDura(ed) +
         (e.todas.length > 1 ? `<details><summary>${esc(t('otras_tiendas'))}</summary><div class="chips">${e.todas.map(c =>
           `<a href="${esc(urlSegura(ed.enlaces[c]))}" target="_blank" rel="noopener" title="${esc(nombrePais(c, UI))} · ${esc(nombreTienda(TIENDAS[c]))}"${c === e.principal ? ' class="on"' : ''}>${bandera(c)} ${etiquetaPais(c)}</a>`).join('')}</div></details>` : '');
     } else compra = `<span class="prox">${esc(t('proximamente'))}</span>` + tapaDura(ed);
-    const otras = eds.filter(x => x !== ed && x.idioma !== ed.idioma && VISIBLES.some(i => i.codigo === x.idioma));
+    const otras = dura ? [] : eds.filter(x => x !== ed && x.idioma !== ed.idioma && VISIBLES.some(i => i.codigo === x.idioma));
     const tambien = otras.length ? `<div class="tambien">${esc(t('tambien_en'))} ${otras.map(x => {
       const i = VISIBLES.find(i => i.codigo === x.idioma);
       return `<a href="#${esc(x.idioma)}/${esc(slug(ed.grupo))}" title="${esc(x.titulo)}" lang="${esc(x.idioma)}">${esc(i.nombre)}</a>`;
     }).join('')}</div>` : '';
-    return `<article class="card" id="l-${esc(slug(ed.grupo))}" lang="${esc(ed.idioma)}">
+    return `<article class="card" id="l-${esc(slug(ed.grupo))}${dura ? '-tapa-dura' : ''}" lang="${esc(ed.idioma)}">
       ${portadaHTML(ed)}
       <h3>${esc(ed.titulo)}</h3>
       ${ed.subtitulo ? `<p class="sub">${esc(ed.subtitulo)}</p>` : ''}
@@ -312,6 +321,23 @@
       ${tambien}
       <div class="compra">${compra}</div>
     </article>`;
+  }
+
+  // Sección aparte para la tapa dura: una ficha por cada libro con "ASIN tapa dura".
+  function seccionTapaDura(items, L) {
+    const duras = items.map(x => ({ ...x, ed: edTapaDura(x.ed) })).filter(x => x.ed);
+    return duras.length ? `<section class="seccion" id="tapa-dura"><h2 class="sec-titulo">${esc(t('sec_tapa_dura'))}</h2>
+      <div class="grid">${duras.map(x => tarjeta(x, L)).join('')}</div></section>` : '';
+  }
+
+  // Botones de acceso rápido a las secciones de la página (solo si hay más de una).
+  function accesos(items) {
+    const b = [`<a href="#amazon" data-ir-a="amazon">${esc(t('acceso_amazon'))}</a>`];
+    if (items.some(x => edTapaDura(x.ed))) b.push(`<a href="#tapa-dura" data-ir-a="tapa-dura" class="a-td">${esc(t('acceso_tapa_dura'))}</a>`);
+    // @hotmart
+    if (CON_HOTMART && HOTMART.length) b.push(`<a href="#hotmart" data-ir-a="hotmart" class="a-hot">${esc(t('acceso_hotmart'))}</a>`);
+    // @fin-hotmart
+    return b.length > 1 ? `<nav class="accesos" aria-label="Secciones">${b.join('\n      ')}</nav>` : '';
   }
 
   // @hotmart
@@ -328,13 +354,6 @@
     const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m) return '';
     try { return new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString(UI, { day: 'numeric', month: 'long' }); } catch (e) { return s; }
   }
-  // Botones de acceso rápido a las dos secciones (solo si hay productos de Hotmart para mostrar).
-  function accesos() {
-    if (!CON_HOTMART || !HOTMART.length) return '';
-    return `<nav class="accesos" aria-label="Secciones"><a href="#amazon" data-ir-a="amazon">${esc(t('acceso_amazon'))}</a>
-      <a href="#hotmart" data-ir-a="hotmart" class="a-hot">${esc(t('acceso_hotmart'))}</a></nav>`;
-  }
-
   function seccionHotmart() {
     if (!CON_HOTMART || !HOTMART.length) return '';
     return `<section class="seccion hotmart" id="hotmart"><h2 class="sec-titulo">${esc(t('sec_hotmart'))}</h2>
@@ -387,14 +406,14 @@
 
   function pintarIdioma(L) {
     const items = librosPara(L);
-    $('#contenido').innerHTML = /*@hotmart*/accesos() + /*@fin-hotmart*/`<section class="seccion" id="amazon"><h2 class="sec-titulo">${esc(t('sec_amazon'))}</h2>
+    $('#contenido').innerHTML = accesos(items) + `<section class="seccion" id="amazon"><h2 class="sec-titulo">${esc(t('sec_amazon'))}</h2>
       ${selectorPais()}<h3 class="titulo-libros">${esc(t('libros_en', { idioma: nombreIdioma(L.codigo, UI) }))}</h3>` + (items.length
       ? `<div class="grid">${items.map(x => tarjeta(x, L)).join('')}</div>`
-      : `<p class="vacio">${esc(t('sin_libros'))}</p>`) + `</section>`/*@hotmart*/ + seccionHotmart()/*@fin-hotmart*/;
+      : `<p class="vacio">${esc(t('sin_libros'))}</p>`) + `</section>` + seccionTapaDura(items, L)/*@hotmart*/ + seccionHotmart()/*@fin-hotmart*/;
   }
 
   // @colombia
-  // Pestaña Colombia: muestra TODOS los libros (de todos los idiomas) con el botón "Pedir en Colombia".
+  // Pestaña Colombia: muestra los libros (de todos los idiomas) que vende la app de pedidos, con el botón "Pedir en Colombia".
   // El libro se identifica en la app de pedidos por su ASIN (o por "ID Colombia" si lo llenas).
   function pintarColombia() {
     // Versión "contra entrega": la app de pedidos abre sin datos de pago (parámetro pago=ce).
@@ -403,7 +422,10 @@
     const url = base && ce ? base + (base.includes('?') ? '&' : '?') + 'pago=ce' : base;
     const wa = String(C.WHATSAPP || '').replace(/\D/g, '');
     const pasos = t('colombia_pasos' + sufijo).split(/\n+/).map(s => s.trim()).filter(Boolean);
-    const items = LIBROS.slice().sort((a, b) => a.orden - b.orden || a.n - b.n);
+    // construir.py pone en LIBROS_COLOMBIA los ID de apps-script/libros-colombia.csv; sin esa lista (el repositorio
+    // sin construir), salen todos.
+    const ids = Array.isArray(C.LIBROS_COLOMBIA) ? C.LIBROS_COLOMBIA : null;
+    const items = LIBROS.filter(ed => !ids || ids.includes(ed.id_colombia || ed.asinLimpio)).sort((a, b) => a.orden - b.orden || a.n - b.n);
     const pedido = id => url + (url.includes('?') ? '&' : '?') + 'libro=' + encodeURIComponent(id);
     const boton = ed => {
       const id = ed.id_colombia || ed.asinLimpio;
