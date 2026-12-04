@@ -524,6 +524,17 @@ El autor mandó las cubiertas de KDP (PDF) y las capturas de su estantería de K
   - sitio Amazon: sin infracciones de axe y sin terceros;
   - sitio completo: las dos de antes (`.a-hot` y `.wa`).
 
+#### Publicado en el sitio Amazon (4 de diciembre)
+
+- PR 17 unido a `main` (`bd5bdf0`), con el visto bueno del autor. Unos 30 segundos después, `version.txt` decía
+  `sitio: amazon · construido: 2026-12-04 05:20 · commit: bd5bdf0`.
+- Los 22 archivos que se sirven son idénticos, byte a byte, a los de la construcción comprobada. `/qr` → 302 → `/`.
+- En Chromium, sobre la red (`/es/` a 390 px):
+  - con el país ES, US, GB, JP y CO, la ficha de tapa dura compra en amazon.es, .com, .co.uk, .com y .com, sin nota;
+  - tras pulsar «📕 Amazon · tapa dura», el título de la sección queda a 70 px, debajo de la barra (55 px);
+  - `/en/`, como antes;
+  - defecto plantado (sección quitada): detectado.
+
 ### Lo que no cubre (y lo que falta)
 
 - **`/hoy/`:** este contenedor no tiene `privado/hoy/hoy_2026-12.json`, así que no se ha construido ni probado con las
