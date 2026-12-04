@@ -117,7 +117,7 @@ footer{text-align:center;color:var(--suave);font-size:13px;padding:24px 16px 40p
 /* @hotmart */
 /* Secciones: Amazon (tapa blanda) y Hotmart (edición digital) */
 /* @fin-hotmart */
-.seccion{margin:6px 0 34px}
+.seccion{margin:6px 0 34px;scroll-margin-top:70px}   /* que la barra de idiomas no tape su título */
 .sec-titulo{font-size:clamp(21px,4.4vw,26px);margin:8px 0 12px;padding-bottom:8px;border-bottom:3px solid var(--am)}
 /* @hotmart */
 .hotmart .sec-titulo{border-color:#f04e23}

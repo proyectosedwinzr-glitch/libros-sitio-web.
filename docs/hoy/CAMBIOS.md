@@ -490,7 +490,9 @@ El autor mandó las cubiertas de KDP (PDF) y las capturas de su estantería de K
   - la ficha no dice «Aún no está en…», porque las tiendas de Europa sin confirmar podrían tenerla;
   - arriba, botones de acceso a las secciones: «📦 Amazon · tapa blanda», «📕 Amazon · tapa dura» y, en el sitio completo,
     el de Hotmart. Antes solo salían en el completo; ahora salen en cualquier página con más de una sección;
-  - la ficha de tapa blanda conserva su botón «También en tapa dura».
+  - la ficha de tapa blanda conserva su botón «También en tapa dura»;
+  - al pulsar un botón de acceso en el móvil, la barra de idiomas (fija arriba) tapaba el título de la sección. Pasaba
+    ya con el de Hotmart. Ahora `.seccion` lleva `scroll-margin-top: 70px`, como las fichas.
 - **Hotmart, en el sitio completo** («estos libros deben estar … para Hotmart y Amazon también»):
   - «Navidad con historia», con su portada;
   - «Planificador» pasa a «Planear y recordar» (el título del plan, etapa 1b), con autor y portada;
@@ -507,11 +509,12 @@ El autor mandó las cubiertas de KDP (PDF) y las capturas de su estantería de K
     - `_redirects`, igual.
 - `comprobar_sitios.py --prueba`: 11/11. La primera vez saltó con razón: el comentario nuevo de `estilos.css`, fuera de
   las marcas, decía «Hotmart». Se cambió el comentario.
-- En Chromium (prueba de un solo uso, fuera del repositorio), con 3 defectos plantados y los 3 detectados (pestaña
-  Colombia sin filtro, sección de tapa dura quitada, España fuera de `TAPA_DURA`):
+- En Chromium (prueba de un solo uso, fuera del repositorio), con 4 defectos plantados y los 4 detectados (pestaña
+  Colombia sin filtro, sección de tapa dura quitada, España fuera de `TAPA_DURA`, `.seccion` sin su margen):
   - sitio Amazon, `/es/`:
     - con el país ES, US, GB, JP y CO, la ficha de tapa dura compra en amazon.es, .com, .co.uk, .com y .com, sin nota;
-    - el botón de acceso deja la sección arriba sin cambiar de página;
+    - tras pulsar su botón de acceso (390 px), el título de la sección queda a 70 px, debajo de la barra de idiomas
+      (55 px), sin cambiar de página;
     - `/en/`, sin botones ni sección (como antes);
   - sitio completo:
     - `/`, `/es/` e `/internacional`, con la sección y sus botones;
