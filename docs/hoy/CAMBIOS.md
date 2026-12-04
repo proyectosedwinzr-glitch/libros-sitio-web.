@@ -380,3 +380,100 @@ python3 herramientas/construir.py --salida /tmp/prueba-hoy --hoy-fecha 2026-12-0
 - **El texto de privacidad** es un borrador: no es asesoría legal.
 - **Si el validador falla** (un mes con un error), el enlace de la cabecera sigue apuntando a `/hoy/`, que no se publica;
   la construcción sale con error y sin zip, así que no se sube.
+
+## Etapa 4 · Ensayo general · 27 de noviembre de 2026
+
+- **La construcción de lanzamiento:** `python3 herramientas/construir.py --sitio completo --salida … --zip`, desde el
+  commit `fb0793c` (el mismo que está en `main`), el 27 de noviembre. Publica las 31 historias de diciembre; la portada
+  escrita enseña el aviso (la primera historia llega el 1 de diciembre) y el feed aún está vacío. El juego pasa solo al
+  día del dispositivo, así que esta misma carpeta sirve para todo diciembre.
+- **`herramientas/pruebas/ensayo.js`, sobre esa carpeta exacta**, con la fecha del dispositivo:
+
+  | Día | Sale |
+  |---|---|
+  | 30 de noviembre | solo el aviso, sin cuadrícula |
+  | 1, 15 y 31 de diciembre | la historia de ese día |
+  | 1 de enero, sin el archivo de enero | la del 31 de diciembre, con la nota amable |
+
+  En todos, ninguna petición a terceros y ningún error. La cabecera del catálogo lleva a `/hoy/`; `_redirects` (`/qr` al
+  sitio Amazon, `/digital`, `/historia-del-dia`) y `version.txt` («sitio: completo»), bien. 2/2 defectos plantados (el
+  archivo del 15 que falta y una petición a un tercero).
+- **Capturas y axe** del catálogo y de `/hoy/` (390, 820 y 1280 px): `/hoy/` sin infracciones; el enlace nuevo de la
+  cabecera, bien. **En el catálogo del sitio completo, axe señala el contraste de los botones naranjas de Hotmart**
+  (texto blanco sobre `#f04e23`): es de antes (no lo ha traído este trabajo) y no se ha cambiado sin preguntar al autor.
+- **El autor ya jugó** en su móvil (página privada de prueba en Claude) y sus avisos se corrigieron (letras compartidas,
+  toques sueltos).
+
+### Lanzamiento (30 de noviembre): pasos del autor
+
+1. Subir `sitio-completo-2026-11-27.zip` a `ediciones-edwin-zar` (Create deployment). **No antes del 30**: el zip lleva
+   ya las historias de diciembre.
+2. Abrir `https://ediciones-edwin-zar.pages.dev/version.txt`: tiene que decir `sitio: completo`.
+3. Activar **Web Analytics** en el panel de Cloudflare (sin cookies).
+4. Probar en el móvil `ediciones-edwin-zar.pages.dev/hoy/` (el 30, el aviso; el 1, la primera historia) y `/qr` (tiene que
+   acabar en el sitio Amazon).
+
+**Antes del 15 de diciembre:** el mes de enero en `privado/hoy/` y una subida nueva (si no, desde el 1 de enero se ve la del
+31 de diciembre con la nota amable).
+
+## Etapa 1b · Los libros nuevos de Amazon · 3 y 4 de diciembre de 2026
+
+El autor mandó las cubiertas de KDP (PDF) y las capturas de su estantería de KDP.
+
+- **En `datos/catalogo.csv`** (español):
+  - «Navidad con historia», tapa blanda `B0HTDY2QF2`;
+  - «Planear y recordar», tapa blanda `B0HT6YG1V1` y tapa dura `B0HT4T5G9T`.
+- **Descripciones:** el texto de sus contracubiertas, sin inventar nada; en «Planear y recordar», sin la etiqueta «Hábito
+  mental» (regla 3: se queda «un hábito de lectura, atención y concentración»).
+- **Orden:** los libros de Edwin Zar primero (Letras con historia 1, Navidad 2, Planear 3) y el cuaderno de Memini Zar
+  después (de 2 a 4).
+- **Portadas** (`portadas/navidad-con-historia-es.jpg` y `planear-y-recordar-es.jpg`, 600 × 900):
+  - la cubierta delantera recortada del PDF, sin el sangrado;
+  - la de Navidad es de 8,5 × 11 pulgadas: se completa arriba y abajo con su mismo color de fondo para llegar a 2:3
+    (si no, `object-fit: cover` le cortaba los lados).
+- **Tapa dura:**
+  - columna nueva `ASIN tapa dura` y botón «También en tapa dura» en la ficha (`app.js` y `construir.py`), en los 6
+    idiomas (`tapa_dura` en `textos.csv`);
+  - lleva a la tienda del país elegido si está en `TAPA_DURA` (US, GB, DE, FR, ES, IT, CA, AU); si no, a Amazon.com;
+  - Japón no tiene tapa dura de KDP; NL, PL, SE, BE e IE no están confirmadas.
+- **Fila de portadas de la cabecera** (fallo de antes, que los libros nuevos empeoraban):
+  - con `justify-content: center`, si no cabían, las primeras quedaban escondidas a la izquierda sin poder deslizar
+    hasta ellas (a 820 px, la primera empezaba a −48 px con 8 portadas y a −160 px con 10);
+  - ahora se centra con márgenes automáticos: a 820 px empieza en la primera; a 1280 px, centrada como antes.
+
+### Comprobado (4 de diciembre)
+
+- `comprobar_sitios.py --prueba`: 11/11 defectos plantados; el sitio Amazon (24 archivos), sin nada de Hotmart ni de los
+  pedidos de Colombia. La línea base es la construcción nueva: el sitio completo cambia a propósito.
+- Diferencia del HTML antes y después:
+  - `/`, `/es/`, `/colombia`, `/contraentrega` e `/internacional`: las dos fichas nuevas y las dos portadas de la
+    cabecera; las demás páginas de idioma, solo las portadas;
+  - `_redirects` (`/qr`), igual.
+- En Chromium (prueba de un solo uso, fuera del repositorio):
+  - con el país guardado ES, US, FR, GB, NL, JP y CO, el botón de tapa dura lleva a amazon.es, .com, .fr, .co.uk, .com,
+    .com y .com; al cambiar de país en el selector, cambia;
+  - mide 47 px a 390 px;
+  - con España quitada de `TAPA_DURA` (defecto plantado), salta;
+  - la fila de portadas, con `justify-content: center` de vuelta (defecto plantado), vuelve a esconder la primera.
+- `capturas.js` (390, 820 y 1280 px):
+  - sitio Amazon, `/` y `/es/`: sin infracciones de axe y sin terceros;
+  - sitio completo: las mismas dos de antes (botón naranja de Hotmart `.a-hot` y botón verde de WhatsApp `.wa` en
+    `/colombia`), sin cambios.
+
+### Lo que no cubre (y lo que falta)
+
+- **`/hoy/`:** este contenedor no tiene `privado/hoy/hoy_2026-12.json`, así que no se ha construido ni probado con las
+  historias. El sitio completo no puede volver a subirse sin ese archivo: se quedaría sin `/hoy/`.
+- **El 4 de diciembre, `ediciones-edwin-zar.pages.dev` seguía siendo el sitio antiguo** (sin `version.txt` y sin `/hoy/`):
+  el zip del 27 de noviembre no se llegó a subir.
+- **Pedidos de Colombia:** la pestaña Colombia enseña todos los libros del catálogo. Para que los nuevos se puedan
+  pedir, la app de pedidos necesita sus filas (ASIN y precio en pesos) en `apps-script/libros-colombia.csv`, o en la
+  pestaña `Libros` de la hoja de pedidos. Falta el precio: lo pone el autor. Mientras no estén, el botón abre el
+  formulario sin ese libro.
+- **Amazon:**
+  - no se ha podido abrir desde aquí; las páginas de los tres ASIN se comprueban al publicar;
+  - en la captura de KDP, el subtítulo de Navidad se parte en «para a / dultos»: conviene mirar si en Amazon sale
+    «a dultos».
+- **La portada de «Planear y recordar» dice «Ejercita tu mente»:** es la cubierta del libro y no se toca; los textos
+  del sitio no lo repiten (regla 3).
+- La fila de portadas se ha medido en Chromium; Safari no se ha probado.

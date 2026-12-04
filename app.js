@@ -30,7 +30,7 @@
     // @fin-colombia
   };
 
-  DEF.comprar_desde = 'Compro desde:'; DEF.libros_en = 'Libros en {idioma}'; DEF.destacado = ''; DEF.sec_amazon = 'En Amazon · tapa blanda'; /*@hotmart*/DEF.sec_hotmart = 'En Hotmart · edición digital para tablet'; DEF.hotmart_nota = ''; DEF.hotmart_comprar = 'Ver en Hotmart'; DEF.hotmart_proximamente = 'Próximamente'; DEF.hotmart_hasta = 'Disponible hasta el {fecha}'; /*@fin-hotmart*/DEF.acceso_amazon = '📦 Amazon · tapa blanda'; /*@hotmart*/DEF.acceso_hotmart = '📱 Hotmart · edición digital'; /*@fin-hotmart*/DEF.pais_co_amazon = 'Para Colombia, los botones te llevan a Amazon.com, que envía a Colombia.'; /*@colombia*/DEF.pais_co_pedido = '¿Prefieres pedir con nosotros y pagar en pesos? Ve a la pestaña Colombia.'; /*@fin-colombia*/DEF.pais_nota = '¿Tu país no está en la lista? Elige «{pais}» para comprar en Amazon.com, que envía a muchos países.'; DEF.pais_info = 'Los botones de cada libro te llevan directamente a la página de compra en la tienda Amazon que elijas.'; DEF.libros_idioma = 'Idioma de los libros:'; DEF.idioma_pagina = 'Idioma de la página';
+  DEF.comprar_desde = 'Compro desde:'; DEF.libros_en = 'Libros en {idioma}'; DEF.destacado = ''; DEF.sec_amazon = 'En Amazon · tapa blanda'; /*@hotmart*/DEF.sec_hotmart = 'En Hotmart · edición digital para tablet'; DEF.hotmart_nota = ''; DEF.hotmart_comprar = 'Ver en Hotmart'; DEF.hotmart_proximamente = 'Próximamente'; DEF.hotmart_hasta = 'Disponible hasta el {fecha}'; /*@fin-hotmart*/DEF.acceso_amazon = '📦 Amazon · tapa blanda'; /*@hotmart*/DEF.acceso_hotmart = '📱 Hotmart · edición digital'; /*@fin-hotmart*/DEF.pais_co_amazon = 'Para Colombia, los botones te llevan a Amazon.com, que envía a Colombia.'; /*@colombia*/DEF.pais_co_pedido = '¿Prefieres pedir con nosotros y pagar en pesos? Ve a la pestaña Colombia.'; /*@fin-colombia*/DEF.pais_nota = '¿Tu país no está en la lista? Elige «{pais}» para comprar en Amazon.com, que envía a muchos países.'; DEF.pais_info = 'Los botones de cada libro te llevan directamente a la página de compra en la tienda Amazon que elijas.'; DEF.libros_idioma = 'Idioma de los libros:'; DEF.tapa_dura = 'También en tapa dura'; DEF.idioma_pagina = 'Idioma de la página';
 
   // Tiendas de Amazon por país (código ISO). Las 14 primeras son las de libros de tapa blanda en KDP.
   const TIENDAS = {
@@ -39,6 +39,9 @@
     CA: 'amazon.ca', AU: 'amazon.com.au', MX: 'amazon.com.mx', BR: 'amazon.com.br', IN: 'amazon.in'
   };
   const TAPA_BLANDA = ['US', 'GB', 'DE', 'FR', 'ES', 'IT', 'NL', 'PL', 'SE', 'BE', 'IE', 'JP', 'CA', 'AU'];
+  // Tiendas con libros de tapa dura de KDP (Japón no los tiene; las demás de Europa, sin confirmar): si la del país
+  // elegido no está aquí, el enlace de tapa dura lleva a Amazon.com, que envía a muchos países.
+  const TAPA_DURA = ['US', 'GB', 'DE', 'FR', 'ES', 'IT', 'CA', 'AU'];
   // Países sin tienda propia → tienda más cercana.
   const CERCANA = { UK: 'GB', AT: 'DE', CH: 'DE', LI: 'DE', LU: 'FR', MC: 'FR', PT: 'ES', AD: 'ES', SM: 'IT', VA: 'IT', NZ: 'AU', DK: 'SE', NO: 'SE', FI: 'SE' };
   // Países que aparecen en la lista sin tener tienda Amazon propia: compran en la tienda indicada.
@@ -220,6 +223,14 @@
     return m;
   }
 
+  // Tapa dura (columna "ASIN tapa dura"): en la tienda del país elegido, si la tiene; si no, en Amazon.com.
+  function tapaDura(ed) {
+    const am = String(ed.asin_tapa_dura || '').match(/([A-Z0-9]{10})(?![A-Z0-9])/i);
+    if (!am) return '';
+    const st = tiendaDe(PAIS), c = TAPA_DURA.includes(st) ? st : 'US';
+    return `<a class="btn td" href="https://www.${TIENDAS[c]}/dp/${am[1].toUpperCase()}" target="_blank" rel="noopener" title="${esc(nombreTienda(TIENDAS[c]))}">${esc(t('tapa_dura'))}</a>`;
+  }
+
   function enlaces(ed) {
     const m = ed.enlaces, codigos = Object.keys(m);
     if (!codigos.length) return { principal: null, todas: [] };
@@ -281,10 +292,10 @@
     let compra;
     if (e.principal) {
       compra = (e.enSuPais ? '' : `<p class="nota">${esc(t('no_en_tienda', { tienda: nombreTienda(TIENDAS[tiendaDe(PAIS)]) }))}</p>`) +
-        `<a class="btn amz" href="${esc(urlSegura(e.url))}" target="_blank" rel="noopener">${esc(t('comprar', { tienda: nombreTienda(TIENDAS[e.principal]) }))}</a>` +
+        `<a class="btn amz" href="${esc(urlSegura(e.url))}" target="_blank" rel="noopener">${esc(t('comprar', { tienda: nombreTienda(TIENDAS[e.principal]) }))}</a>` + tapaDura(ed) +
         (e.todas.length > 1 ? `<details><summary>${esc(t('otras_tiendas'))}</summary><div class="chips">${e.todas.map(c =>
           `<a href="${esc(urlSegura(ed.enlaces[c]))}" target="_blank" rel="noopener" title="${esc(nombrePais(c, UI))} · ${esc(nombreTienda(TIENDAS[c]))}"${c === e.principal ? ' class="on"' : ''}>${bandera(c)} ${etiquetaPais(c)}</a>`).join('')}</div></details>` : '');
-    } else compra = `<span class="prox">${esc(t('proximamente'))}</span>`;
+    } else compra = `<span class="prox">${esc(t('proximamente'))}</span>` + tapaDura(ed);
     const otras = eds.filter(x => x !== ed && x.idioma !== ed.idioma && VISIBLES.some(i => i.codigo === x.idioma));
     const tambien = otras.length ? `<div class="tambien">${esc(t('tambien_en'))} ${otras.map(x => {
       const i = VISIBLES.find(i => i.codigo === x.idioma);
