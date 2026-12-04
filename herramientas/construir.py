@@ -209,16 +209,20 @@ def html_pestanas(D, lang, pre, con_colombia):
     return f'<span class="etq-pest">📚 {e(D.t("libros_idioma", lang))}</span>{links}{col}'
 
 
-def html_tarjeta(D, b, lang, pre):
+def html_tarjeta(D, b, lang, pre, dura=False):
+    """Ficha de un libro. Con dura=True, la de la sección «tapa dura»: su ASIN de tapa dura en las tiendas de
+    TAPA_DURA, sin el botón «También en tapa dura» ni los enlaces a otros idiomas."""
     m = b['enlaces']
     tienda = TIENDA_INICIAL.get(lang, 'US')
-    principal = tienda if tienda in m else ('US' if 'US' in m else next(iter(m), None))
     td = ''
     a = re.search(r'([A-Z0-9]{10})(?![A-Z0-9])', str(b.get('asin_tapa_dura', '')), re.I)
-    if a:   # tapa dura: en la tienda inicial de la página, si la tiene; si no, en Amazon.com
+    if dura:
+        m = {c: f'https://www.{TIENDAS[c]}/dp/{a.group(1).upper()}' for c in TAPA_DURA}
+    elif a:   # tapa dura: en la tienda inicial de la página, si la tiene; si no, en Amazon.com
         c = tienda if tienda in TAPA_DURA else 'US'
         td = (f'<a class="btn td" href="https://www.{TIENDAS[c]}/dp/{a.group(1).upper()}" target="_blank" rel="noopener"'
               f' title="Amazon{TIENDAS[c][6:]}">{e(D.t("tapa_dura", lang))}</a>')
+    principal = tienda if tienda in m else ('US' if 'US' in m else next(iter(m), None))
     compra = '<span class="prox">' + e(D.t('proximamente', lang)) + '</span>' + td
     if principal:
         otras = ''.join(f'<a href="{e(m[c])}" target="_blank" rel="noopener">{"UK" if c == "GB" else c}</a>'
@@ -226,7 +230,8 @@ def html_tarjeta(D, b, lang, pre):
         compra = (f'<a class="btn amz" href="{e(m[principal])}" target="_blank" rel="noopener">'
                   f'{e(D.t("comprar", lang, tienda="Amazon" + TIENDAS[principal][6:]))}</a>' + td
                   + (f'<details><summary>{e(D.t("otras_tiendas", lang))}</summary><div class="chips">{otras}</div></details>' if otras else ''))
-    otras_ed = [x for x in D.libros if x['grupo'] == b['grupo'] and x['idioma'] != b['idioma'] and x['idioma'] in D.paginas]
+    otras_ed = [] if dura else [x for x in D.libros
+                                if x['grupo'] == b['grupo'] and x['idioma'] != b['idioma'] and x['idioma'] in D.paginas]
     tambien = ''
     if otras_ed:
         tambien = (f'<div class="tambien">{e(D.t("tambien_en", lang))} ' +
@@ -234,7 +239,7 @@ def html_tarjeta(D, b, lang, pre):
                            for x in otras_ed) + '</div>')
     portada = (f'<img class="portada" src="{e(ruta_rel(b.get("portada"), pre))}" alt="{e(b["titulo"])}" loading="lazy">'
                if b.get('portada') else f'<div class="portada">{e(b["titulo"])}</div>')
-    return (f'<article class="card" id="l-{e(slug(b["grupo"]))}" lang="{e(b["idioma"])}">{portada}'
+    return (f'<article class="card" id="l-{e(slug(b["grupo"]))}{"-tapa-dura" if dura else ""}" lang="{e(b["idioma"])}">{portada}'
             f'<h3>{e(b["titulo"])}</h3>' + (f'<p class="sub">{e(b.get("subtitulo"))}</p>' if b.get('subtitulo') else '')
             + (f'<p class="autor">{e(b.get("autor"))}</p>' if b.get('autor') else '')
             + (f'<div class="desc">{parrafos(b.get("descripcion"))}</div>' if b.get('descripcion') else '')
@@ -264,15 +269,23 @@ def html_hotmart(D, lang, pre):
 def html_catalogo(D, lang, pre, con_hotmart):
     libros = D.libros_de(lang)
     nombre = D.nombre_idioma(lang)
-    accesos = ''
+    # Sección aparte para la tapa dura: los libros de la página con «ASIN tapa dura».
+    duras = [b for b in libros if re.search(r'([A-Z0-9]{10})(?![A-Z0-9])', str(b.get('asin_tapa_dura', '')), re.I)]
+    seccion_dura = (f'<section class="seccion" id="tapa-dura"><h2 class="sec-titulo">{e(D.t("sec_tapa_dura", lang))}</h2>'
+                    f'<div class="grid">{"".join(html_tarjeta(D, b, lang, pre, dura=True) for b in duras)}</div></section>'
+                    if duras else '')
+    # Botones de acceso rápido a las secciones (solo si hay más de una)
+    botones = [f'<a href="#amazon">{e(D.t("acceso_amazon", lang))}</a>']
+    if duras:
+        botones.append(f'<a href="#tapa-dura" class="a-td">{e(D.t("acceso_tapa_dura", lang))}</a>')
     if con_hotmart and D.hotmart:
-        accesos = (f'<nav class="accesos" aria-label="Secciones"><a href="#amazon">{e(D.t("acceso_amazon", lang))}</a>'
-                   f'<a href="#hotmart" class="a-hot">{e(D.t("acceso_hotmart", lang))}</a></nav>')
+        botones.append(f'<a href="#hotmart" class="a-hot">{e(D.t("acceso_hotmart", lang))}</a>')
+    accesos = f'<nav class="accesos" aria-label="Secciones">{"".join(botones)}</nav>' if len(botones) > 1 else ''
     return (accesos + f'<section class="seccion" id="amazon"><h2 class="sec-titulo">{e(D.t("sec_amazon", lang))}</h2>'
             f'<p class="pais-info">🛒 {e(D.t("pais_info", lang))}</p>'
             f'<h3 class="titulo-libros">{e(nombre)}</h3>'
             f'<div class="grid">{"".join(html_tarjeta(D, b, lang, pre) for b in libros)}</div></section>'
-            + (html_hotmart(D, lang, pre) if con_hotmart else ''))
+            + seccion_dura + (html_hotmart(D, lang, pre) if con_hotmart else ''))
 
 
 def html_meta(D, lang, url_pagina, canonical):
@@ -737,6 +750,23 @@ def recortar(texto, quitar, nombre, exigir=SECCIONES):
     return '\n'.join(salida)
 
 
+def ids_colombia(raiz, D):
+    """ID de los libros que vende la app de pedidos de Colombia (apps-script/libros-colombia.csv, columna «ID»). La
+    pestaña Colombia enseña solo esos: un libro nuevo del catálogo no entra en los pedidos hasta que se añada allí.
+    Falla si no hay ninguno o si alguno no es un libro visible del catálogo (su «ID Colombia» o, si no lo tiene, su ASIN)."""
+    ids = [r['id'] for r in leer_csv(raiz / 'apps-script' / 'libros-colombia.csv') if r.get('id')]
+    if not ids:
+        raise SystemExit('apps-script/libros-colombia.csv: no hay ningún libro (la pestaña Colombia quedaría vacía)')
+    del_catalogo = set()
+    for b in D.libros:
+        a = re.search(r'([A-Z0-9]{10})(?![A-Z0-9])', str(b.get('asin', '')), re.I)
+        del_catalogo.add(b.get('id_colombia') or (a.group(1) if a else ''))
+    fuera = [i for i in ids if i not in del_catalogo]
+    if fuera:
+        raise SystemExit(f'apps-script/libros-colombia.csv: «{fuera[0]}» no es ningún libro visible de datos/catalogo.csv')
+    return ids
+
+
 def sin_pedidos(config):
     """config.js de un sitio sin pedidos de Colombia: sin la dirección de la app de pedidos ni el WhatsApp."""
     for clave in ('URL_COLOMBIA', 'WHATSAPP'):
@@ -926,14 +956,16 @@ def main():
         # 2) Página principal: limpia (sin pestaña Colombia), con Amazon y Hotmart
         escribir('index.html', pagina(D, plantilla, 'es', '', f'{SITIO}/', f'{SITIO}/',
                  'window.CONFIG.MOSTRAR_COLOMBIA = false;', con_colombia=False, con_hoy=hay_hoy))
-        # 3) Pedidos en Colombia (pago Bre-B): /colombia abre directo en la pestaña Colombia
+        # 3) Pedidos en Colombia (pago Bre-B): /colombia abre directo en la pestaña Colombia, que enseña solo los
+        #    libros de la app de pedidos
+        col = 'window.CONFIG.LIBROS_COLOMBIA = ' + json.dumps(ids_colombia(raiz, D)).replace('<', '\\u003c') + ';'
         escribir('colombia.html', pagina(D, plantilla, 'es', '', f'{SITIO}/colombia', f'{SITIO}/colombia',
-                 "window.CONFIG.PESTANA_INICIAL = 'colombia';"))
+                 "window.CONFIG.PESTANA_INICIAL = 'colombia'; " + col))
         escribir('internacional.html', pagina(D, plantilla, 'es', '', f'{SITIO}/internacional', f'{SITIO}/',
                  'window.CONFIG.MOSTRAR_COLOMBIA = false; window.CONFIG.MOSTRAR_HOTMART = false;',
                  con_colombia=False, con_hotmart=False))
         escribir('contraentrega.html', pagina(D, plantilla, 'es', '', f'{SITIO}/contraentrega', f'{SITIO}/',
-                 "window.CONFIG.PAGO_COLOMBIA = 'contraentrega';"))
+                 "window.CONFIG.PAGO_COLOMBIA = 'contraentrega'; " + col))
         # /qr del completo → sitio Amazon; /digital → página principal (para las ediciones de Hotmart)
         escribir('_redirects', texto_redirects(nombre, cfg, hay_hoy))
         print(f'Listo (sitio completo): {len(D.libros)} libros, {len(D.hotmart)} productos de Hotmart, páginas: {", ".join(escritas)}')

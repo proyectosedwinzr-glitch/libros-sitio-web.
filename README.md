@@ -39,8 +39,9 @@ Del mismo repositorio y de los mismos CSV salen dos sitios (ver `datos/sitios.cs
 
 ## Cómo actualizar el catálogo (nota corta)
 1. **Libros de Amazon:** se agrega o cambia una fila en `datos/catalogo.csv` (título, idioma, ASIN, portada en `portadas/`, descripción).
-   Si el libro tiene **tapa dura**, su ASIN va en la columna `ASIN tapa dura` de la misma fila: la ficha añade el botón
-   «También en tapa dura» (en la tienda del país elegido si la tiene; si no, en Amazon.com).
+   Si el libro tiene **tapa dura**, su ASIN va en la columna `ASIN tapa dura` de la misma fila: sale con su propia ficha
+   en la sección aparte «En Amazon · tapa dura» (con un botón de acceso arriba), y la ficha de tapa blanda añade el
+   botón «También en tapa dura». Los dos llevan a la tienda del país elegido si tiene tapa dura; si no, a Amazon.com.
 2. **Productos de Hotmart:** se edita `datos/hotmart.csv`. Mientras **Enlace Hotmart** esté vacío, el producto sale como «Próximamente»; al pegar el enlace aparece el botón «Ver en Hotmart». **Mostrar hasta** (AAAA-MM-DD) lo oculta solo después de esa fecha (el bono de Navidad: 2027-01-06).
 3. **Textos del sitio (6 idiomas):** `datos/textos.csv`.
 4. Se construye el sitio completo con `python3 herramientas/construir.py --sitio completo --salida <carpeta>` (o lo prepara Claude) y se comprime el **contenido** de esa carpeta en un zip.
@@ -96,7 +97,7 @@ Las dos usan los mismos datos y el mismo código: un libro o un texto nuevo apar
 - **Etiqueta**: opcional, ej. `Nuevo` o `Volumen 2`.
 - **Orden**: número para ordenar (1 primero).
 - **Visible**: `sí` o `no` (sirve para preparar libros antes de publicarlos).
-- **ID Colombia**: normalmente vacío. La pestaña Colombia muestra **todos** los libros, y el botón "Pedir en Colombia" usa el **ASIN** para preseleccionar el libro en la app de pedidos. Solo llénalo si en la app de pedidos usaste otro ID.
+- **ID Colombia**: normalmente vacío. La pestaña Colombia muestra **solo los libros de la app de pedidos** (los de `apps-script/libros-colombia.csv`; un libro nuevo del catálogo no entra en los pedidos hasta que se añada allí), y el botón "Pedir en Colombia" usa el **ASIN** para preseleccionar el libro en la app de pedidos. Solo llénalo si en la app de pedidos usaste otro ID.
 - *(Avanzado, opcional)* Si en alguna tienda el libro tiene un enlace distinto, agrega una columna con el nombre de la tienda (ej. `amazon.co.jp`) y pega allí el enlace: tiene prioridad sobre el armado con el ASIN.
 
 ### Pestaña `Textos` (todos los textos del sitio)
