@@ -535,12 +535,42 @@ El autor mandó las cubiertas de KDP (PDF) y las capturas de su estantería de K
   - `/en/`, como antes;
   - defecto plantado (sección quitada): detectado.
 
+### Zip del sitio completo, sin `/hoy/` (14 de diciembre)
+
+El autor pidió el sitio internacional con Amazon y Hotmart sin esperar a «La historia del día».
+
+- **Construcción:** `construir.py --sitio completo --zip`, en una copia limpia de `main` (`bd5bdf0`):
+  `sitio-completo-2026-12-14.zip`, 36 archivos. `version.txt` dice
+  `sitio: completo · construido: 2026-12-14 23:41 · commit: bd5bdf0`. Este contenedor no tiene `privado/hoy/`, así que
+  el zip sale sin `/hoy/` y sin el enlace de la cabecera.
+- **No quita nada de lo que hay en línea:** `ediciones-edwin-zar.pages.dev` sigue siendo la versión del 10 de noviembre
+  (sin `version.txt`; `/hoy/` cae en la portada).
+- **Comprobado sobre el zip descomprimido:**
+  - `comprobar_sitios.py --hoy-fecha 2026-12-14 --prueba`: todo bien, con 11/11 defectos plantados detectados;
+  - `probar_secciones.js`, junto con el sitio Amazon: todo bien, con 4/4 defectos detectados;
+  - pestaña Colombia (`/colombia`, `/contraentrega`), en línea frente al zip:
+    - idénticos los textos, los 3 botones y los mismos 8 libros con sus enlaces de pedido;
+    - un libro de más plantado en la lista se detecta;
+  - portada, en línea frente al zip:
+    - las pestañas son las mismas;
+    - cambian solo los libros nuevos y la sección de tapa dura;
+    - en Hotmart, «Planificador» pasa a «Planear y recordar», y las fichas llevan portada;
+    - en línea tampoco había enlaces de Hotmart;
+  - `_redirects`: `/qr` lleva al sitio Amazon (302) y `/digital` a `/` (302);
+  - capturas a 390, 820 y 1280 px:
+    - ninguna petición a terceros;
+    - axe solo señala los contrastes de antes (`.a-hot`, `.wa`).
+- **Falta:**
+  - que el autor lo suba;
+  - `/hoy/`, que llegará en un zip posterior, cuando lleguen `hoy_2026-12.json` y el de enero.
+
 ### Lo que no cubre (y lo que falta)
 
 - **`/hoy/`:** este contenedor no tiene `privado/hoy/hoy_2026-12.json`, así que no se ha construido ni probado con las
-  historias. El sitio completo no puede volver a subirse sin ese archivo: se quedaría sin `/hoy/`.
-- **El 4 de diciembre, `ediciones-edwin-zar.pages.dev` seguía siendo el sitio antiguo** (sin `version.txt` y sin `/hoy/`):
-  el zip del 27 de noviembre no se llegó a subir.
+  historias. Mientras el sitio completo en línea no tenga `/hoy/`, puede subirse sin ese archivo (así es el zip del 14 de
+  diciembre). Cuando ya lo tenga, no: se quedaría sin `/hoy/`.
+- **El 4 y el 14 de diciembre, `ediciones-edwin-zar.pages.dev` seguía siendo el sitio antiguo** (sin `version.txt` y
+  sin `/hoy/`). El zip del 27 de noviembre no se llegó a subir, y ya no conviene subirlo: no tiene los libros nuevos.
 - **Amazon:**
   - no se ha podido abrir desde aquí; las páginas de los tres ASIN se comprueban al publicar;
   - las dos tapas de «Planear y recordar» son dos registros de KDP. Amazon une sus páginas solo si el título y el autor
@@ -548,5 +578,6 @@ El autor mandó las cubiertas de KDP (PDF) y las capturas de su estantería de K
 - **La portada de «Planear y recordar» dice «Ejercita tu mente»:** es la cubierta del libro y no se toca; los textos
   del sitio no lo repiten (regla 3).
 - **Hotmart:** las tres ediciones digitales siguen en «Próximamente» hasta que el autor dé sus enlaces.
-- **Los cambios del sitio completo** (Hotmart, sección de tapa dura, pestaña Colombia) llegan con su próximo zip.
+- **Los cambios del sitio completo** (Hotmart, sección de tapa dura, pestaña Colombia) van en el zip del 14 de diciembre.
+  Estarán en línea cuando el autor lo suba.
 - La fila de portadas se ha medido en Chromium; Safari no se ha probado.
