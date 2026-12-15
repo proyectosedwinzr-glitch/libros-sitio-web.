@@ -610,9 +610,19 @@ El autor pidió el sitio internacional con Amazon y Hotmart sin esperar a «La h
     - en el catálogo, solo el contraste de `.a-hot`, que ya estaba;
     - 4/4 defectos plantados detectados.
 - **Entrega:** por el chat, no por GitHub, porque el zip lleva historias de días que aún no han llegado.
-- **Falta:**
-  - que el autor lo suba, y comprobarlo en línea;
-  - enero (`hoy_2027-01.json`) antes del 1 de enero.
+
+#### Subido al sitio completo (14 de diciembre, hora de Colombia)
+
+- `version.txt` en línea: `sitio: completo · construido: 2026-12-15 03:28 · commit: bd5bdf0`.
+- Los 74 archivos que se sirven son idénticos, byte a byte, a los de la construcción. Una letra cambiada en un día de
+  `hoy/d/` se detecta.
+- `/qr` → 302 → sitio Amazon; `/digital` → 302 → `/`; `/historia-del-dia` → 301 → `/hoy/`.
+- El ensayo general, sobre la red (la misma copia de `ensayo.js`, con la dirección en línea):
+  - sale la historia de cada día (7, 14, 15, 24 y 31 de diciembre); el 1 de enero, la del 31 con la nota amable;
+  - sin terceros ni errores de JavaScript; el enlace de la cabecera lleva a `/hoy/`;
+  - 2/2 defectos plantados detectados.
+- Web Analytics de Cloudflare sigue sin activar (no hay ninguna petición a terceros).
+- **Falta:** enero (`hoy_2027-01.json`), antes del 1 de enero.
 
 ### Lo que no cubre (y lo que falta)
 
