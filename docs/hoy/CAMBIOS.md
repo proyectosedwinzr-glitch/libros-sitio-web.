@@ -560,17 +560,28 @@ El autor pidió el sitio internacional con Amazon y Hotmart sin esperar a «La h
   - capturas a 390, 820 y 1280 px:
     - ninguna petición a terceros;
     - axe solo señala los contrastes de antes (`.a-hot`, `.wa`).
-- **Falta:**
-  - que el autor lo suba;
-  - `/hoy/`, que llegará en un zip posterior, cuando lleguen `hoy_2026-12.json` y el de enero.
+- **Falta:** `/hoy/`, que llegará en un zip posterior, cuando lleguen `hoy_2026-12.json` y el de enero.
+
+#### Subido al sitio completo (14 de diciembre)
+
+- El archivo no le llegó al autor por el chat. Se le dio un enlace de descarga a un commit de esta rama (`0ede39c`);
+  el commit siguiente lo quita de la rama.
+- El autor lo subió a `ediciones-edwin-zar` («Create deployment» → «Success»). `version.txt` dice
+  `sitio: completo · construido: 2026-12-14 23:41 · commit: bd5bdf0`.
+- Los 35 archivos que se sirven son idénticos, byte a byte, a los del zip. Una letra cambiada en `app.js` se detecta.
+- `/qr` y `/qr/` → 302 → `https://libros-edwin-zar.pages.dev/` (200). `/digital` y `/digital/` → 302 → `/`.
+- En Chromium, sobre la red:
+  - la portada (pestañas, botones, secciones, fichas y portadas) es igual que en el zip;
+  - la pestaña Colombia (`/colombia`, `/contraentrega`) también;
+  - no hay errores de JavaScript.
 
 ### Lo que no cubre (y lo que falta)
 
 - **`/hoy/`:** este contenedor no tiene `privado/hoy/hoy_2026-12.json`, así que no se ha construido ni probado con las
   historias. Mientras el sitio completo en línea no tenga `/hoy/`, puede subirse sin ese archivo (así es el zip del 14 de
   diciembre). Cuando ya lo tenga, no: se quedaría sin `/hoy/`.
-- **El 4 y el 14 de diciembre, `ediciones-edwin-zar.pages.dev` seguía siendo el sitio antiguo** (sin `version.txt` y
-  sin `/hoy/`). El zip del 27 de noviembre no se llegó a subir, y ya no conviene subirlo: no tiene los libros nuevos.
+- **Hasta el 14 de diciembre, `ediciones-edwin-zar.pages.dev` fue el sitio antiguo** (sin `version.txt` y sin `/hoy/`).
+  El zip del 27 de noviembre no se llegó a subir, y ya no conviene subirlo: no tiene los libros nuevos.
 - **Amazon:**
   - no se ha podido abrir desde aquí; las páginas de los tres ASIN se comprueban al publicar;
   - las dos tapas de «Planear y recordar» son dos registros de KDP. Amazon une sus páginas solo si el título y el autor
@@ -578,6 +589,6 @@ El autor pidió el sitio internacional con Amazon y Hotmart sin esperar a «La h
 - **La portada de «Planear y recordar» dice «Ejercita tu mente»:** es la cubierta del libro y no se toca; los textos
   del sitio no lo repiten (regla 3).
 - **Hotmart:** las tres ediciones digitales siguen en «Próximamente» hasta que el autor dé sus enlaces.
-- **Los cambios del sitio completo** (Hotmart, sección de tapa dura, pestaña Colombia) van en el zip del 14 de diciembre.
-  Estarán en línea cuando el autor lo suba.
+- **Los cambios del sitio completo** (Hotmart, sección de tapa dura, pestaña Colombia) están en línea desde el 14 de
+  diciembre.
 - La fila de portadas se ha medido en Chromium; Safari no se ha probado.
