@@ -575,11 +575,53 @@ El autor pidió el sitio internacional con Amazon y Hotmart sin esperar a «La h
   - la pestaña Colombia (`/colombia`, `/contraentrega`) también;
   - no hay errores de JavaScript.
 
+### «La historia del día»: zip con diciembre (15 de diciembre)
+
+- **De dónde salen las historias:** el `privado/` de la sesión no pasó al contenedor nuevo (3 de diciembre), y el
+  paquete del 22 de noviembre no apareció. El autor subió `sitio-completo-2026-11-27.zip`, que traía los 31 días de
+  diciembre en `hoy/d/`.
+  - `privado/hoy/hoy_2026-12.json` se rearmó con esos 31 archivos, copiados tal cual (`mes`, `autor` e `historias`;
+    el `titulo` del mes no venía en el zip y no se ha puesto).
+  - Cada historia, vuelta a escribir como la escribe `construir.py`, sale idéntica byte a byte al archivo del zip.
+  - Los días 1 a 7 son idénticos, byte a byte, a los de la página privada de prueba del 26 de noviembre, que es una
+    copia independiente.
+  - `validar_hoy.py`: 31 historias, 0 fallos; con `--prueba`, 9/9 defectos plantados detectados.
+  - `git status` no muestra nada de `privado/`.
+- **Construcción:** desde una copia limpia de `main` (`bd5bdf0`), con `--hoy-fecha 2026-12-14` (la fecha del autor en
+  Colombia): `sitio-completo-2026-12-15.zip`, 75 archivos.
+  - Publica 25 días (del 7 al 31 de diciembre); portada: el 14; feed: 8 días; sin formulario de correo.
+  - El zip no lleva `privado/`, ni archivos de mes, ni el motor.
+- **Frente a lo que está en línea (el zip del 14 de diciembre):**
+  - 39 archivos nuevos, todos en `hoy/`;
+  - cambian solo el enlace de la cabecera a `/hoy/` (`/`, `/es/`, `/en/`, `/fr/` y `/it/`), la línea
+    `/historia-del-dia` de `_redirects` y `version.txt`;
+  - `/colombia`, `/contraentrega`, `/internacional`, `app.js`, `estilos.css` y `datos/`, idénticos.
+- **Comprobado:**
+  - `hoy/` (el juego) y `herramientas/hoy/` no han cambiado desde el 27 de noviembre (`fb0793c`), cuando se probó el
+    juego;
+  - ensayo general con una copia de `ensayo.js` con las fechas de esta subida (7, 14, 15, 24 y 31 de diciembre y 1 de
+    enero):
+    - sale la historia de cada día; el 1 de enero, la del 31 con la nota amable;
+    - sin terceros ni errores; cabecera, `_redirects` y `version.txt` bien;
+    - 2/2 defectos plantados detectados;
+  - `comprobar_sitios.py --hoy-fecha 2026-12-14 --prueba`, con `privado/hoy/` presente: todo bien, 11/11;
+  - `capturas.js` (390, 820 y 1280 px):
+    - `/hoy/`, sin infracciones de axe y sin terceros;
+    - en el catálogo, solo el contraste de `.a-hot`, que ya estaba;
+    - 4/4 defectos plantados detectados.
+- **Entrega:** por el chat, no por GitHub, porque el zip lleva historias de días que aún no han llegado.
+- **Falta:**
+  - que el autor lo suba, y comprobarlo en línea;
+  - enero (`hoy_2027-01.json`) antes del 1 de enero.
+
 ### Lo que no cubre (y lo que falta)
 
-- **`/hoy/`:** este contenedor no tiene `privado/hoy/hoy_2026-12.json`, así que no se ha construido ni probado con las
-  historias. Mientras el sitio completo en línea no tenga `/hoy/`, puede subirse sin ese archivo (así es el zip del 14 de
-  diciembre). Cuando ya lo tenga, no: se quedaría sin `/hoy/`.
+- **`/hoy/`:**
+  - en este contenedor, `privado/hoy/hoy_2026-12.json` está rearmado desde el zip del 27 de noviembre (ver arriba);
+    enero no está;
+  - con el zip del 15 de diciembre en línea, el sitio completo ya tiene `/hoy/`. No puede volver a subirse sin los
+    archivos de mes en `privado/hoy/`: se quedaría sin `/hoy/`;
+  - sin `hoy_2027-01.json`, desde el 1 de enero la página enseña la historia del 31 de diciembre con la nota amable.
 - **Hasta el 14 de diciembre, `ediciones-edwin-zar.pages.dev` fue el sitio antiguo** (sin `version.txt` y sin `/hoy/`).
   El zip del 27 de noviembre no se llegó a subir, y ya no conviene subirlo: no tiene los libros nuevos.
 - **Amazon:**
