@@ -1,7 +1,8 @@
-Código,Nombre,Mostrar libros de,Activo
-es,Español,,sí
-en,English,,sí
-ja,日本語,,sí
-fr,Français,,sí
-de,Deutsch,,sí
-it,Italiano,,sí
+Código,Nombre,Mostrar libros de,Activo,Sitio
+es,Español,,sí,
+en,English,,sí,
+ja,日本語,,sí,
+fr,Français,,sí,
+de,Deutsch,,sí,
+it,Italiano,,sí,
+pt,Português,,sí,completo

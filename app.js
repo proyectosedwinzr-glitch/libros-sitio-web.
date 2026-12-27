@@ -133,7 +133,7 @@
     IDIOMAS = idi.filter(i => i.codigo && siNo(i.activo, true)).map(i => ({
       codigo: i.codigo.toLowerCase(),
       nombre: i.nombre || i.codigo,
-      respaldoIdiomas: lista(i.mostrar_libros_de)
+      respaldoIdiomas: lista(i.mostrar_libros_de)/*@hotmart*/, siempre: !!String(i.sitio || '').trim()/*@fin-hotmart*/
     }));
     if (!IDIOMAS.length) IDIOMAS = [{ codigo: 'es', nombre: 'Español', respaldoIdiomas: [] }];
 
@@ -149,7 +149,7 @@
       asinLimpio: (String(b.asin || '').match(/([A-Z0-9]{10})(?![A-Z0-9])/i) || [])[1] || ''
     }));
     // Solo se muestran las pestañas de idiomas que tienen libros (salvo que config.js diga lo contrario).
-    VISIBLES = C.MOSTRAR_PESTANAS_VACIAS ? IDIOMAS : IDIOMAS.filter(L => librosPara(L).length);
+    VISIBLES = C.MOSTRAR_PESTANAS_VACIAS ? IDIOMAS : IDIOMAS.filter(L => librosPara(L).length/*@hotmart*/ || L.siempre/*@fin-hotmart*/);
     if (!VISIBLES.length) VISIBLES = IDIOMAS.slice(0, 1);
 
     TEXTOS = {};
@@ -373,6 +373,17 @@
                                     : `<span class="prox">${esc(t('hotmart_proximamente'))}</span>`}</div></article>`;
       }).join('')}</div></section>`;
   }
+
+  // Página de un idioma sin libros (portugués): la colección y los catálogos de los otros idiomas. Sin promesas.
+  function presentacion(L) {
+    const pags = C.PAGINAS_IDIOMA || [];
+    const otros = VISIBLES.filter(i => i.codigo !== L.codigo && librosPara(i).length).map(i =>
+      `<a href="${pags.includes(i.codigo) ? esc(RAIZ + i.codigo + '/') : '#' + esc(i.codigo)}" lang="${esc(i.codigo)}">${esc(i.nombre)}</a>`).join('');
+    return `<section class="seccion" id="coleccion"><h2 class="sec-titulo">${esc(t('presentacion_titulo'))}</h2>
+      <p class="sec-nota">${esc(t('presentacion_texto'))}</p>
+      <h3 class="titulo-libros">${esc(t('presentacion_otros'))}</h3>
+      <nav class="accesos" aria-label="${esc(t('presentacion_otros'))}">${otros}</nav></section>`;
+  }
   // @fin-hotmart
 
   // Portada principal: fila de portadas; cada una abre su libro en su pestaña de idioma.
@@ -406,6 +417,10 @@
 
   function pintarIdioma(L) {
     const items = librosPara(L);
+    // @hotmart
+    // «siempre»: columna «Sitio» de idiomas.csv (portugués): su pestaña sale aunque no tenga libros.
+    if (!items.length && L.siempre) { $('#contenido').innerHTML = presentacion(L) + seccionHotmart(); return; }
+    // @fin-hotmart
     $('#contenido').innerHTML = accesos(items) + `<section class="seccion" id="amazon"><h2 class="sec-titulo">${esc(t('sec_amazon'))}</h2>
       ${selectorPais()}<h3 class="titulo-libros">${esc(t('libros_en', { idioma: nombreIdioma(L.codigo, UI) }))}</h3>` + (items.length
       ? `<div class="grid">${items.map(x => tarjeta(x, L)).join('')}</div>`

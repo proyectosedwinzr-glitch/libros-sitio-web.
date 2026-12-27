@@ -1,55 +1,58 @@
-Clave,es,en,ja,fr,de,it
-titulo_sitio,Libros de {autor},Books by {autor},{autor}の本,Livres d’{autor},Bücher von {autor},Libri di {autor}
-subtitulo_sitio,Cuadernos de Memini Zar,Notebooks by Memini Zar,Memini Zarのノート,Carnets de Memini Zar,Notizbücher von Memini Zar,Quaderni di Memini Zar
-lema,Descubre nuestros libros y consíguelos en la tienda Amazon de tu país.,Discover our books and get them from your country's Amazon store.,私たちの本をご紹介します。お住まいの国のAmazonでお求めいただけます。,Découvrez nos livres et commandez-les sur l'Amazon de votre pays.,Entdecken Sie unsere Bücher und kaufen Sie sie bei Amazon in Ihrem Land.,Scopri i nostri libri e acquistali sull'Amazon del tuo paese.
-destacado,"Sopas de letras con relatos de hechos reales, frases para completar y un final que aparece con las letras que sobran · Cuadernos para que nada se te olvide","Word searches with true stories, phrases to complete and an ending hidden in the leftover letters · Notebooks so nothing slips your mind",実話、完成させるフレーズ、残った文字に隠された結末のワードサーチ・何も忘れないためのノート,"Des mots mêlés avec des histoires vraies, des phrases à compléter et une fin cachée dans les lettres restantes · Des carnets pour ne rien oublier","Wortsuchrätsel mit wahren Geschichten, Sätzen zum Ergänzen und einem Ende in den übrigen Buchstaben · Notizbücher, damit nichts vergessen wird","Parole intrecciate con storie vere, frasi da completare e un finale nascosto nelle lettere che avanzano · Quaderni per non dimenticare nulla"
-catalogo,Catálogo,Catalog,作品一覧,Catalogue,Katalog,Catalogo
-libros_en,Libros en {idioma},Books in {idioma},{idioma}の本,Livres en {idioma},Bücher auf {idioma},Libri in {idioma}
-sec_amazon,En Amazon · tapa blanda,On Amazon · paperback,Amazon・ペーパーバック,Sur Amazon · broché,Bei Amazon · Taschenbuch,Su Amazon · copertina flessibile
-sec_hotmart,En Hotmart · edición digital para tablet,On Hotmart · digital edition for tablets,Hotmart・タブレット用デジタル版,Sur Hotmart · édition numérique pour tablette,Bei Hotmart · digitale Ausgabe für Tablets,Su Hotmart · edizione digitale per tablet
-acceso_amazon,📦 Amazon · tapa blanda,📦 Amazon · paperback,📦 Amazon・ペーパーバック,📦 Amazon · broché,📦 Amazon · Taschenbuch,📦 Amazon · copertina flessibile
-acceso_hotmart,📱 Hotmart · edición digital,📱 Hotmart · digital edition,📱 Hotmart・デジタル版,📱 Hotmart · édition numérique,📱 Hotmart · digitale Ausgabe,📱 Hotmart · edizione digitale
-hotmart_nota,La edición digital se compra en Hotmart y se usa en tu tablet.,"The digital edition is sold on Hotmart, for use on your tablet.",デジタル版はHotmartで販売しており、タブレットでご利用いただけます。,L'édition numérique se vend sur Hotmart et s'utilise sur votre tablette.,"Die digitale Ausgabe gibt es bei Hotmart, zur Nutzung auf Ihrem Tablet.",L'edizione digitale si acquista su Hotmart e si usa sul tuo tablet.
-hotmart_comprar,Ver en Hotmart,See on Hotmart,Hotmartで見る,Voir sur Hotmart,Bei Hotmart ansehen,Vedi su Hotmart
-hotmart_proximamente,Próximamente,Coming soon,近日公開,Bientôt disponible,Demnächst erhältlich,Prossimamente
-hotmart_hasta,Disponible hasta el {fecha},Available until {fecha},{fecha}まで,Disponible jusqu’au {fecha},Erhältlich bis {fecha},Disponibile fino al {fecha}
-libros_idioma,Idioma de los libros:,Book language:,本の言語：,Langue des livres :,Sprache der Bücher:,Lingua dei libri:
-idioma_pagina,Idioma de la página,Page language,ページの言語,Langue de la page,Sprache der Seite,Lingua della pagina
-comprar_desde,Compro desde:,I'm shopping from:,購入する国：,J'achète depuis :,Ich kaufe aus:,Acquisto da:
-pais_info,Los botones de cada libro te llevan directamente a la página de compra en la tienda Amazon que elijas.,Each book's buttons take you straight to its purchase page in the Amazon store you choose.,各書籍のボタンから、選択したAmazonストアの購入ページへ直接移動します。,Les boutons de chaque livre vous mènent directement à sa page d'achat sur la boutique Amazon choisie.,Die Schaltflächen jedes Buches führen Sie direkt zur Kaufseite im gewählten Amazon-Shop.,I pulsanti di ogni libro ti portano direttamente alla pagina d'acquisto nel negozio Amazon scelto.
-pais_nota,"¿Tu país no está en la lista? Elige «{pais}» para comprar en Amazon.com, que envía a muchos países.","Is your country not on the list? Choose “{pais}” to buy on Amazon.com, which ships to many countries.",お住まいの国がリストにない場合は「{pais}」を選び、Amazon.comでご購入ください（多くの国へ配送しています）。,"Votre pays n'est pas dans la liste ? Choisissez « {pais} » pour acheter sur Amazon.com, qui livre dans de nombreux pays.","Ihr Land ist nicht in der Liste? Wählen Sie „{pais}“, um bei Amazon.com zu kaufen – Amazon.com liefert in viele Länder.","Il tuo paese non è nell'elenco? Scegli «{pais}» per acquistare su Amazon.com, che spedisce in molti paesi."
-pais_co_amazon,"Para Colombia, los botones te llevan a Amazon.com, que envía a Colombia.","For Colombia, the buttons take you to Amazon.com, which ships to Colombia.",コロンビアの場合、ボタンからコロンビアへ配送するAmazon.comへ移動します。,"Pour la Colombie, les boutons vous mènent à Amazon.com, qui livre en Colombie.","Für Kolumbien führen die Schaltflächen zu Amazon.com, das nach Kolumbien liefert.","Per la Colombia, i pulsanti ti portano su Amazon.com, che spedisce in Colombia."
-pais_co_pedido,¿Prefieres pedir con nosotros y pagar en pesos? Ve a la pestaña Colombia.,Prefer to order from us and pay in pesos? Go to the Colombia tab.,ペソで支払いたい場合は「Colombia」タブからご注文ください。,Vous préférez commander chez nous et payer en pesos ? Allez à l’onglet Colombia.,Lieber bei uns bestellen und in Pesos bezahlen? Gehen Sie zum Tab „Colombia“.,Preferisci ordinare da noi e pagare in pesos? Vai alla scheda Colombia.
-comprar,Comprar en {tienda},Buy on {tienda},{tienda}で購入,Acheter sur {tienda},Bei {tienda} kaufen,Acquista su {tienda}
-no_en_tienda,Aún no está en {tienda}.,Not yet available on {tienda}.,{tienda}ではまだお取り扱いがありません。,Pas encore disponible sur {tienda}.,Noch nicht bei {tienda} erhältlich.,Non ancora disponibile su {tienda}.
-proximamente,Próximamente,Coming soon,近日発売,Bientôt disponible,Demnächst erhältlich,Prossimamente
-otras_tiendas,Otras tiendas Amazon,Other Amazon stores,他のAmazonストア,Autres boutiques Amazon,Andere Amazon-Shops,Altri negozi Amazon
-tapa_dura,También en tapa dura,Also in hardcover,ハードカバー版もあります,Aussi en version reliée,Auch als gebundene Ausgabe,Anche con copertina rigida
-sec_tapa_dura,En Amazon · tapa dura,On Amazon · hardcover,Amazon・ハードカバー,Sur Amazon · relié,Bei Amazon · gebundene Ausgabe,Su Amazon · copertina rigida
-acceso_tapa_dura,📕 Amazon · tapa dura,📕 Amazon · hardcover,📕 Amazon・ハードカバー,📕 Amazon · relié,📕 Amazon · gebundene Ausgabe,📕 Amazon · copertina rigida
-tambien_en,También en:,Also in:,他の言語版：,Aussi en :,Auch erhältlich auf:,Anche in:
-edicion_en,Edición en {idioma},{idioma} edition,{idioma}版,Édition en {idioma},Ausgabe auf {idioma},Edizione in {idioma}
-ver_mas,Ver más,Read more,続きを読む,Lire la suite,Mehr lesen,Leggi di più
-ver_menos,Ver menos,Show less,閉じる,Réduire,Weniger,Mostra meno
-sin_libros,Pronto habrá libros aquí.,Books coming soon.,まもなく公開します。,Des livres arrivent bientôt.,Bald gibt es hier Bücher.,Presto qui ci saranno dei libri.
-pie,© {anio} {autor} · Memini Zar,© {anio} {autor} · Memini Zar,© {anio} {autor} · Memini Zar,© {anio} {autor} · Memini Zar,© {anio} {autor} · Memini Zar,© {anio} {autor} · Memini Zar
-aviso_colombia,¿Estás en Colombia? Pide aquí tus libros y paga por Bre-B.,,,,,
-aviso_colombia_ce,¿Estás en Colombia? Pide aquí tus libros y paga al recibirlos.,,,,,
-aviso_colombia_boton,Ir a Colombia,,,,,
-colombia_titulo,Pedidos en Colombia,,,,,
-colombia_texto,"En Colombia vendemos bajo pedido: escoges tus libros, haces el pedido y pagas por Bre-B. Nosotros compramos tu libro en Amazon y te lo hacemos llegar a la dirección que selecciones. Envío gratis en Medellín y el área metropolitana; al resto de Colombia, $15.000.",,,,,
-colombia_texto_ce,"En Colombia vendemos bajo pedido y pagas al recibir: escoges tus libros y haces el pedido; te escribimos por WhatsApp para confirmarlo, compramos tu libro en Amazon y te lo llevamos a la dirección que selecciones. Envío gratis en Medellín y el área metropolitana; al resto de Colombia, $15.000.",,,,,
+Clave,es,en,ja,fr,de,it,pt
+titulo_sitio,Libros de {autor},Books by {autor},{autor}の本,Livres d’{autor},Bücher von {autor},Libri di {autor},Livros de {autor}
+subtitulo_sitio,Cuadernos de Memini Zar,Notebooks by Memini Zar,Memini Zarのノート,Carnets de Memini Zar,Notizbücher von Memini Zar,Quaderni di Memini Zar,Cadernos de Memini Zar
+lema,Descubre nuestros libros y consíguelos en la tienda Amazon de tu país.,Discover our books and get them from your country's Amazon store.,私たちの本をご紹介します。お住まいの国のAmazonでお求めいただけます。,Découvrez nos livres et commandez-les sur l'Amazon de votre pays.,Entdecken Sie unsere Bücher und kaufen Sie sie bei Amazon in Ihrem Land.,Scopri i nostri libri e acquistali sull'Amazon del tuo paese.,Conheça nossos livros e encontre-os na loja da Amazon do seu país.
+destacado,"Sopas de letras con relatos de hechos reales, frases para completar y un final que aparece con las letras que sobran · Cuadernos para que nada se te olvide","Word searches with true stories, phrases to complete and an ending hidden in the leftover letters · Notebooks so nothing slips your mind",実話、完成させるフレーズ、残った文字に隠された結末のワードサーチ・何も忘れないためのノート,"Des mots mêlés avec des histoires vraies, des phrases à compléter et une fin cachée dans les lettres restantes · Des carnets pour ne rien oublier","Wortsuchrätsel mit wahren Geschichten, Sätzen zum Ergänzen und einem Ende in den übrigen Buchstaben · Notizbücher, damit nichts vergessen wird","Parole intrecciate con storie vere, frasi da completare e un finale nascosto nelle lettere che avanzano · Quaderni per non dimenticare nulla","Caça-palavras com relatos de fatos reais, frases para completar e um final que surge com as letras que sobram · Cadernos para você não esquecer nada"
+catalogo,Catálogo,Catalog,作品一覧,Catalogue,Katalog,Catalogo,Catálogo
+libros_en,Libros en {idioma},Books in {idioma},{idioma}の本,Livres en {idioma},Bücher auf {idioma},Libri in {idioma},Livros em {idioma}
+sec_amazon,En Amazon · tapa blanda,On Amazon · paperback,Amazon・ペーパーバック,Sur Amazon · broché,Bei Amazon · Taschenbuch,Su Amazon · copertina flessibile,Na Amazon · capa comum
+sec_hotmart,En Hotmart · edición digital para tablet,On Hotmart · digital edition for tablets,Hotmart・タブレット用デジタル版,Sur Hotmart · édition numérique pour tablette,Bei Hotmart · digitale Ausgabe für Tablets,Su Hotmart · edizione digitale per tablet,Na Hotmart · edição digital para tablet
+acceso_amazon,📦 Amazon · tapa blanda,📦 Amazon · paperback,📦 Amazon・ペーパーバック,📦 Amazon · broché,📦 Amazon · Taschenbuch,📦 Amazon · copertina flessibile,📦 Amazon · capa comum
+acceso_hotmart,📱 Hotmart · edición digital,📱 Hotmart · digital edition,📱 Hotmart・デジタル版,📱 Hotmart · édition numérique,📱 Hotmart · digitale Ausgabe,📱 Hotmart · edizione digitale,📱 Hotmart · edição digital
+hotmart_nota,La edición digital se compra en Hotmart y se usa en tu tablet.,"The digital edition is sold on Hotmart, for use on your tablet.",デジタル版はHotmartで販売しており、タブレットでご利用いただけます。,L'édition numérique se vend sur Hotmart et s'utilise sur votre tablette.,"Die digitale Ausgabe gibt es bei Hotmart, zur Nutzung auf Ihrem Tablet.",L'edizione digitale si acquista su Hotmart e si usa sul tuo tablet.,A edição digital é comprada na Hotmart e usada no seu tablet.
+hotmart_comprar,Ver en Hotmart,See on Hotmart,Hotmartで見る,Voir sur Hotmart,Bei Hotmart ansehen,Vedi su Hotmart,Ver na Hotmart
+hotmart_proximamente,Próximamente,Coming soon,近日公開,Bientôt disponible,Demnächst erhältlich,Prossimamente,Em preparação
+hotmart_hasta,Disponible hasta el {fecha},Available until {fecha},{fecha}まで,Disponible jusqu’au {fecha},Erhältlich bis {fecha},Disponibile fino al {fecha},Disponível até {fecha}
+libros_idioma,Idioma de los libros:,Book language:,本の言語：,Langue des livres :,Sprache der Bücher:,Lingua dei libri:,Idioma dos livros:
+idioma_pagina,Idioma de la página,Page language,ページの言語,Langue de la page,Sprache der Seite,Lingua della pagina,Idioma da página
+comprar_desde,Compro desde:,I'm shopping from:,購入する国：,J'achète depuis :,Ich kaufe aus:,Acquisto da:,Estou comprando de:
+pais_info,Los botones de cada libro te llevan directamente a la página de compra en la tienda Amazon que elijas.,Each book's buttons take you straight to its purchase page in the Amazon store you choose.,各書籍のボタンから、選択したAmazonストアの購入ページへ直接移動します。,Les boutons de chaque livre vous mènent directement à sa page d'achat sur la boutique Amazon choisie.,Die Schaltflächen jedes Buches führen Sie direkt zur Kaufseite im gewählten Amazon-Shop.,I pulsanti di ogni libro ti portano direttamente alla pagina d'acquisto nel negozio Amazon scelto.,Os botões de cada livro levam você direto à página de compra na loja da Amazon que você escolher.
+pais_nota,"¿Tu país no está en la lista? Elige «{pais}» para comprar en Amazon.com, que envía a muchos países.","Is your country not on the list? Choose “{pais}” to buy on Amazon.com, which ships to many countries.",お住まいの国がリストにない場合は「{pais}」を選び、Amazon.comでご購入ください（多くの国へ配送しています）。,"Votre pays n'est pas dans la liste ? Choisissez « {pais} » pour acheter sur Amazon.com, qui livre dans de nombreux pays.","Ihr Land ist nicht in der Liste? Wählen Sie „{pais}“, um bei Amazon.com zu kaufen – Amazon.com liefert in viele Länder.","Il tuo paese non è nell'elenco? Scegli «{pais}» per acquistare su Amazon.com, che spedisce in molti paesi.","Seu país não está na lista? Escolha “{pais}” para comprar na Amazon.com, que faz entregas em muitos países."
+pais_co_amazon,"Para Colombia, los botones te llevan a Amazon.com, que envía a Colombia.","For Colombia, the buttons take you to Amazon.com, which ships to Colombia.",コロンビアの場合、ボタンからコロンビアへ配送するAmazon.comへ移動します。,"Pour la Colombie, les boutons vous mènent à Amazon.com, qui livre en Colombie.","Für Kolumbien führen die Schaltflächen zu Amazon.com, das nach Kolumbien liefert.","Per la Colombia, i pulsanti ti portano su Amazon.com, che spedisce in Colombia.","Para a Colômbia, os botões levam à Amazon.com, que faz entregas na Colômbia."
+pais_co_pedido,¿Prefieres pedir con nosotros y pagar en pesos? Ve a la pestaña Colombia.,Prefer to order from us and pay in pesos? Go to the Colombia tab.,ペソで支払いたい場合は「Colombia」タブからご注文ください。,Vous préférez commander chez nous et payer en pesos ? Allez à l’onglet Colombia.,Lieber bei uns bestellen und in Pesos bezahlen? Gehen Sie zum Tab „Colombia“.,Preferisci ordinare da noi e pagare in pesos? Vai alla scheda Colombia.,Prefere fazer o pedido conosco e pagar em pesos? Vá até a aba Colômbia.
+comprar,Comprar en {tienda},Buy on {tienda},{tienda}で購入,Acheter sur {tienda},Bei {tienda} kaufen,Acquista su {tienda},Comprar na {tienda}
+no_en_tienda,Aún no está en {tienda}.,Not yet available on {tienda}.,{tienda}ではまだお取り扱いがありません。,Pas encore disponible sur {tienda}.,Noch nicht bei {tienda} erhältlich.,Non ancora disponibile su {tienda}.,Ainda não está à venda na {tienda}.
+proximamente,Próximamente,Coming soon,近日発売,Bientôt disponible,Demnächst erhältlich,Prossimamente,Em breve
+otras_tiendas,Otras tiendas Amazon,Other Amazon stores,他のAmazonストア,Autres boutiques Amazon,Andere Amazon-Shops,Altri negozi Amazon,Outras lojas da Amazon
+tapa_dura,También en tapa dura,Also in hardcover,ハードカバー版もあります,Aussi en version reliée,Auch als gebundene Ausgabe,Anche con copertina rigida,Também em capa dura
+sec_tapa_dura,En Amazon · tapa dura,On Amazon · hardcover,Amazon・ハードカバー,Sur Amazon · relié,Bei Amazon · gebundene Ausgabe,Su Amazon · copertina rigida,Na Amazon · capa dura
+acceso_tapa_dura,📕 Amazon · tapa dura,📕 Amazon · hardcover,📕 Amazon・ハードカバー,📕 Amazon · relié,📕 Amazon · gebundene Ausgabe,📕 Amazon · copertina rigida,📕 Amazon · capa dura
+tambien_en,También en:,Also in:,他の言語版：,Aussi en :,Auch erhältlich auf:,Anche in:,Também em:
+edicion_en,Edición en {idioma},{idioma} edition,{idioma}版,Édition en {idioma},Ausgabe auf {idioma},Edizione in {idioma},Edição em {idioma}
+ver_mas,Ver más,Read more,続きを読む,Lire la suite,Mehr lesen,Leggi di più,Ler mais
+ver_menos,Ver menos,Show less,閉じる,Réduire,Weniger,Mostra meno,Mostrar menos
+sin_libros,Pronto habrá libros aquí.,Books coming soon.,まもなく公開します。,Des livres arrivent bientôt.,Bald gibt es hier Bücher.,Presto qui ci saranno dei libri.,Ainda não há livros aqui.
+pie,© {anio} {autor} · Memini Zar,© {anio} {autor} · Memini Zar,© {anio} {autor} · Memini Zar,© {anio} {autor} · Memini Zar,© {anio} {autor} · Memini Zar,© {anio} {autor} · Memini Zar,© {anio} {autor} · Memini Zar
+aviso_colombia,¿Estás en Colombia? Pide aquí tus libros y paga por Bre-B.,,,,,,
+aviso_colombia_ce,¿Estás en Colombia? Pide aquí tus libros y paga al recibirlos.,,,,,,
+aviso_colombia_boton,Ir a Colombia,,,,,,
+colombia_titulo,Pedidos en Colombia,,,,,,
+colombia_texto,"En Colombia vendemos bajo pedido: escoges tus libros, haces el pedido y pagas por Bre-B. Nosotros compramos tu libro en Amazon y te lo hacemos llegar a la dirección que selecciones. Envío gratis en Medellín y el área metropolitana; al resto de Colombia, $15.000.",,,,,,
+colombia_texto_ce,"En Colombia vendemos bajo pedido y pagas al recibir: escoges tus libros y haces el pedido; te escribimos por WhatsApp para confirmarlo, compramos tu libro en Amazon y te lo llevamos a la dirección que selecciones. Envío gratis en Medellín y el área metropolitana; al resto de Colombia, $15.000.",,,,,,
 colombia_pasos,"Escoge tus libros: puedes pedir varios títulos y varios ejemplares.
 Haz el pedido, paga por Bre-B y adjunta el comprobante.
 Verificamos tu pago y compramos tu libro en Amazon.
-Te avisamos en cada paso hasta que tu pedido llegue a tu dirección.",,,,,
+Te avisamos en cada paso hasta que tu pedido llegue a tu dirección.",,,,,,
 colombia_pasos_ce,"Escoge tus libros: puedes pedir varios títulos y varios ejemplares.
 Haz el pedido con tus datos y tu dirección.
 Te escribimos por WhatsApp para confirmarlo y compramos tu libro en Amazon.
-Pagas cuando recibes tu pedido en tu dirección.",,,,,
-colombia_boton,Hacer mi pedido,,,,,
-colombia_pedir,Pedir en Colombia,,,,,
-colombia_whatsapp,Escribir por WhatsApp,,,,,
-colombia_seguimiento,Consultar mi pedido,,,,,
-colombia_no_disponible,El formulario de pedidos estará disponible muy pronto.,,,,,
-enlace_hoy,📖 La historia del día · una historia real y una sopa de letras cada día,📖 Story of the day (in Spanish) · a true story and a word search every day,📖 今日の物語（スペイン語）,📖 L’histoire du jour (en espagnol) · une histoire vraie et des mots mêlés chaque jour,📖 Die Geschichte des Tages (auf Spanisch),📖 La storia del giorno (in spagnolo) · una storia vera e un crucipuzzle ogni giorno
+Pagas cuando recibes tu pedido en tu dirección.",,,,,,
+colombia_boton,Hacer mi pedido,,,,,,
+colombia_pedir,Pedir en Colombia,,,,,,
+colombia_whatsapp,Escribir por WhatsApp,,,,,,
+colombia_seguimiento,Consultar mi pedido,,,,,,
+colombia_no_disponible,El formulario de pedidos estará disponible muy pronto.,,,,,,
+enlace_hoy,📖 La historia del día · una historia real y una sopa de letras cada día,📖 Story of the day (in Spanish) · a true story and a word search every day,📖 今日の物語（スペイン語）,📖 L’histoire du jour (en espagnol) · une histoire vraie et des mots mêlés chaque jour,📖 Die Geschichte des Tages (auf Spanisch),📖 La storia del giorno (in spagnolo) · una storia vera e un crucipuzzle ogni giorno,📖 A história do dia (em espanhol) · uma história real e um caça-palavras por dia
+presentacion_titulo,La colección de {autor},The {autor} collection,,La collection d’{autor},,La collana di {autor},A coleção de {autor}
+presentacion_texto,"Sopas de letras con historias reales, contadas con cuidado, y cuadernos de Memini Zar para organizar el día a día. Se publican en Amazon: elige abajo el catálogo en el idioma que prefieras.","Word searches with true stories, told with care, and Memini Zar notebooks to keep everyday life organized. They are published on Amazon: choose a catalog below in the language you prefer.",,"Des mots mêlés avec des histoires vraies, racontées avec soin, et des carnets Memini Zar pour organiser le quotidien. Ils sont publiés sur Amazon : choisissez ci-dessous le catalogue dans la langue de votre choix.",,"Puzzle di parole con storie vere, raccontate con cura, e quaderni Memini Zar per organizzare la vita di tutti i giorni. Sono pubblicati su Amazon: scegli qui sotto il catalogo nella lingua che preferisci.","Caça-palavras com histórias reais, contadas com cuidado, e cadernos de Memini Zar para organizar o dia a dia. Os livros são publicados na Amazon: escolha abaixo o catálogo no idioma que preferir."
+presentacion_otros,Catálogos en otros idiomas,Catalogs in other languages,,Catalogues dans d’autres langues,,Cataloghi in altre lingue,Catálogos em outros idiomas

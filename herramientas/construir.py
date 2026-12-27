@@ -50,7 +50,7 @@ from pathlib import Path
 
 SITIO = 'https://ediciones-edwin-zar.pages.dev'          # dirección pública (canonical, hreflang, og:); la pone datos/sitios.csv
 IMAGEN_COMPARTIR = SITIO + '/imagenes/compartir.jpg'
-LOCALE_OG = {'es': 'es_ES', 'en': 'en_US', 'fr': 'fr_FR', 'it': 'it_IT', 'de': 'de_DE', 'ja': 'ja_JP'}
+LOCALE_OG = {'es': 'es_ES', 'en': 'en_US', 'fr': 'fr_FR', 'it': 'it_IT', 'de': 'de_DE', 'ja': 'ja_JP', 'pt': 'pt_BR'}
 # Tienda que se muestra sin JavaScript (con JavaScript, el visitante elige su país).
 TIENDA_INICIAL = {'es': 'US', 'en': 'US', 'fr': 'FR', 'it': 'IT', 'de': 'DE', 'ja': 'JP'}
 TIENDAS = {'US': 'amazon.com', 'GB': 'amazon.co.uk', 'DE': 'amazon.de', 'FR': 'amazon.fr', 'ES': 'amazon.es',
@@ -96,9 +96,12 @@ slug = lambda s: norm(s).replace('_', '-') or 'x'
 
 
 class Datos:
-    def __init__(self, raiz):
+    def __init__(self, raiz, sitio='completo'):
         d = raiz / 'datos'
-        self.idiomas = [i for i in leer_csv(d / 'idiomas.csv') if i.get('codigo') and si(i.get('activo'))]
+        # Columna «Sitio» de idiomas.csv: vacía = en los dos sitios (con página solo si tiene libros);
+        # «completo» = solo en el sitio completo, con su página aunque aún no tenga libros (portugués).
+        self.idiomas = [i for i in leer_csv(d / 'idiomas.csv') if i.get('codigo') and si(i.get('activo'))
+                        and norm(i.get('sitio')) in ('', norm(sitio))]
         for i in self.idiomas:
             i['codigo'] = i['codigo'].lower()
         cods = {i['codigo'] for i in self.idiomas}
@@ -127,7 +130,7 @@ class Datos:
             self.hotmart.append(h)
         self.hotmart.sort(key=lambda h: (h['orden'], h['n']))
         # Idiomas con libros = páginas /es/, /en/…
-        self.paginas = [i['codigo'] for i in self.idiomas if self.libros_de(i['codigo'])]
+        self.paginas = [i['codigo'] for i in self.idiomas if self.libros_de(i['codigo']) or norm(i.get('sitio'))]
 
     @staticmethod
     def enlaces(b):
@@ -266,8 +269,21 @@ def html_hotmart(D, lang, pre):
             f'<p class="sec-nota">{e(D.t("hotmart_nota", lang))}</p><div class="grid">{"".join(tarjetas)}</div></section>')
 
 
+def html_presentacion(D, lang, pre):
+    """Página de un idioma sin libros (portugués): presentación de la colección y enlaces a los otros catálogos.
+    Sin promesas: no dice que vaya a haber libros. Los productos de Hotmart, si los hay, van debajo."""
+    otros = ''.join(f'<a href="{pre}{c}/" lang="{c}">{e(D.nombre_idioma(c))}</a>'
+                    for c in D.paginas if c != lang and D.libros_de(c))
+    return (f'<section class="seccion" id="coleccion"><h2 class="sec-titulo">{e(D.t("presentacion_titulo", lang))}</h2>'
+            f'<p class="sec-nota">{e(D.t("presentacion_texto", lang))}</p>'
+            f'<h3 class="titulo-libros">{e(D.t("presentacion_otros", lang))}</h3>'
+            f'<nav class="accesos" aria-label="{e(D.t("presentacion_otros", lang))}">{otros}</nav></section>')
+
+
 def html_catalogo(D, lang, pre, con_hotmart):
     libros = D.libros_de(lang)
+    if not libros:
+        return html_presentacion(D, lang, pre) + (html_hotmart(D, lang, pre) if con_hotmart else '')
     nombre = D.nombre_idioma(lang)
     # Sección aparte para la tapa dura: los libros de la página con «ASIN tapa dura».
     duras = [b for b in libros if re.search(r'([A-Z0-9]{10})(?![A-Z0-9])', str(b.get('asin_tapa_dura', '')), re.I)]
@@ -668,7 +684,7 @@ def ignorar_al_copiar(raiz, salida=None):
 # ---------------------------------------------------------------- dos sitios: completo y Amazon (datos/sitios.csv)
 SECCIONES = ('hotmart', 'colombia')
 # Claves de datos/textos.csv que no van a un sitio sin esa sección.
-TEXTOS_DE = {'hotmart': ('hotmart_', 'acceso_hotmart', 'sec_hotmart'),
+TEXTOS_DE = {'hotmart': ('hotmart_', 'acceso_hotmart', 'sec_hotmart', 'presentacion_'),
              'colombia': ('colombia_', 'aviso_colombia', 'pais_co_pedido'),
              'hoy': ('enlace_hoy',)}
 MARCA_LINEA = re.compile(r'^[ \t]*(?://[ \t]*@(fin-)?([a-z]+)|/\*[ \t]*@(fin-)?([a-z]+)[ \t]*\*/)[ \t]*\r?$')
@@ -776,10 +792,37 @@ def sin_pedidos(config):
     return config
 
 
-def textos_sin(ruta, quitar):
-    """datos/textos.csv sin las claves de las secciones de «quitar». Falla si alguna sección no tenía ninguna."""
+def idiomas_de_otro_sitio(raiz, nombre):
+    """Códigos de idiomas.csv que solo van a otro sitio (columna «Sitio», p. ej. el portugués: solo el completo)."""
+    return {i['codigo'].lower() for i in leer_csv(raiz / 'datos' / 'idiomas.csv')
+            if i.get('codigo') and norm(i.get('sitio')) not in ('', norm(nombre))}
+
+
+def idiomas_csv_para(ruta, nombre):
+    """datos/idiomas.csv sin las filas de idiomas de otro sitio ni la columna «Sitio»."""
+    with ruta.open(encoding='utf-8-sig', newline='') as f:
+        filas = [r for r in csv.reader(f) if any(c.strip() for c in r)]
+    cab = [norm(h) for h in filas[0]]
+    if 'sitio' not in cab:
+        raise SystemExit('datos/idiomas.csv: falta la columna «Sitio»')
+    k, c = cab.index('sitio'), cab.index('codigo')
+    quedan = [filas[0]] + [r for r in filas[1:] if norm((r + [''] * len(cab))[k]) in ('', norm(nombre))]
+    out = io.StringIO()
+    csv.writer(out, lineterminator='\n').writerows([r[:k] + r[k + 1:] for r in quedan])
+    return out.getvalue()
+
+
+def textos_sin(ruta, quitar, sin_idiomas=()):
+    """datos/textos.csv sin las claves de las secciones de «quitar» ni las columnas de los idiomas «sin_idiomas».
+    Falla si alguna sección no tenía ninguna clave o si falta la columna de un idioma."""
     with ruta.open(encoding='utf-8-sig', newline='') as f:
         filas = list(csv.reader(f))
+    cab = [h.strip().lower() for h in filas[0]]
+    for c in sin_idiomas:
+        if c not in cab:
+            raise SystemExit(f'datos/textos.csv: falta la columna del idioma «{c}»')
+    fuera = {cab.index(c) for c in sin_idiomas}
+    filas = [[v for n, v in enumerate(r) if n not in fuera] for r in filas]
     quedan, quitadas = [filas[0]], {s: 0 for s in quitar}
     for r in filas[1:]:
         clave = (r[0] if r else '').strip()
@@ -878,9 +921,10 @@ def construir_lista_blanca(D, raiz, salida, plantilla, pags, cfg, nombre, con_ho
     escribir('estilos.css', recortar(leer_tal_cual(raiz / 'estilos.css'), quitar, 'estilos.css'))
     config = leer_tal_cual(raiz / 'config.js')
     escribir('config.js', sin_pedidos(config) if 'colombia' in quitar else config)
-    escribir('datos/textos.csv', textos_sin(raiz / 'datos' / 'textos.csv', quitar | (set() if con_hoy else {'hoy'})))
-    for rel in ('datos/catalogo.csv', 'datos/idiomas.csv'):
-        copiar(rel)
+    escribir('datos/textos.csv', textos_sin(raiz / 'datos' / 'textos.csv', quitar | (set() if con_hoy else {'hoy'}),
+                                            sorted(idiomas_de_otro_sitio(raiz, nombre))))
+    escribir('datos/idiomas.csv', idiomas_csv_para(raiz / 'datos' / 'idiomas.csv', nombre))
+    copiar('datos/catalogo.csv')
     for carpeta in ('imagenes', 'portadas'):
         for f in sorted((raiz / carpeta).rglob('*')):
             rel = f.relative_to(raiz)
@@ -925,7 +969,7 @@ def main():
     IMAGEN_COMPARTIR = SITIO + '/imagenes/compartir.jpg'
     salida = Path(opcion('--salida')).resolve() if '--salida' in sys.argv else raiz
     plantilla = (raiz / 'index.html').read_text(encoding='utf-8')
-    D = Datos(raiz)
+    D = Datos(raiz, nombre)
     if not D.libros:
         raise SystemExit('No hay libros en datos/catalogo.csv')
     pags = repr(D.paginas).replace("'", '"')
